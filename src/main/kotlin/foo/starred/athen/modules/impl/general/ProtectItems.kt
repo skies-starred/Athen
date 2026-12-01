@@ -18,6 +18,7 @@ import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.chat.generic.MinecraftChat
 import foo.starred.kontext.abstraction.chat.message.MinecraftMessages
 import foo.starred.kontext.abstraction.client.extension.client
+import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.input.impl.GenericInputState
 import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
 import foo.starred.kontext.api.format.extension.string.stripped
@@ -25,7 +26,6 @@ import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 import foo.starred.kontext.api.storage.impl.generic.extension.mutableSet
 import foo.starred.kontext.api.text.parser.impl.parse
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.network.chat.Component
 import net.minecraft.world.inventory.ContainerInput
@@ -173,18 +173,19 @@ object ProtectItems : Module(
     }
 
     private fun fn0(): Boolean {
-        //~ if >= 26.2 'client.screen' -> 'client.gui.screen()'
-        val s = client.screen as? AbstractContainerScreen<*> ?: return true
-        val t = s.title.string
+        val screen = MinecraftGui.container ?: return true
+        val title = screen.title.string
 
-        if (t == "Salvage Items") return true
-        if (t == "Create Auction") return true
-        if (t == "Create BIN Auction") return true
-        if (trade.matches(t)) return true
+        if (title == "Salvage Items") return true
+        if (title == "Co-op Auction House") return true
+        if (title == "Auction House") return true
+        if (title == "Create Auction") return true
+        if (title == "Create BIN Auction") return true
+        if (trade.matches(title)) return true
 
-        val t0 = s.menu.slots.getOrNull(49)?.item
-        if (t0?.item == Items.HOPPER && t0.hoverName.stripped() == "Sell Item") return true
-        if (t0?.get<GenericKontextItemDataResolver.LORE, List<Component>>()?.lastOrNull()?.stripped() == "Click to buyback!") return true
+        val stack = screen.menu.slots.getOrNull(49)?.item
+        if (stack?.item == Items.HOPPER && stack.hoverName.stripped() == "Sell Item") return true
+        if (stack?.get<GenericKontextItemDataResolver.LORE, List<Component>>()?.lastOrNull()?.stripped() == "Click to buyback!") return true
 
         return false
     }
