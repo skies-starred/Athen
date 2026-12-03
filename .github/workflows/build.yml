@@ -29,12 +29,26 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew buildAndCollect --no-daemon
 
-      - name: Upload artifacts
+      - name: Upload 26.1 jar
         uses: actions/upload-artifact@v7
-        id: upload
         with:
-          name: ${{ github.event.repository.name }}
-          path: build/libs/
+          path: build/libs/*+26.1.jar
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload 26.2 jar
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/libs/*+26.2.jar
+          archive: false
+          if-no-files-found: error
+
+      - name: Upload 26.3 jar
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/libs/*+26.3.jar
+          archive: false
+          if-no-files-found: error
 
       - name: Notify Discord
         env:
