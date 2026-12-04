@@ -17,6 +17,9 @@ object ModSettings : Module(
     val commandConfig by config.switch("\'/athen\' opens config")
 
     @JvmStatic
+    val openMessage by config.switch("Config open message", true).description("Sends a helpful chat message when opening the config. Feel free to disable this as a Regular user!")
+
+    @JvmStatic
     val priceFetch = config.slider("Price re-fetch", 10, 5, 60, "minutes").unique("priceFetch")
 
     @JvmStatic
