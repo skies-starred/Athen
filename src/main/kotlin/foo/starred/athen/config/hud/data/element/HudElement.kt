@@ -8,10 +8,10 @@ data class HudElement(
     val config: ConfigHudBuilder
 ) {
     val render0: Boolean
-        get() = (config.builder.module?.enabled ?: config.builder.value) && config.state.value
+        get() = config.builder.state.value && config.state.value
 
     val render1: Boolean
-        get() = render0 && config.outside
+        get() = (config.builder.module?.enabled ?: config.builder.state.value) && config.state.value && config.outside
 
     fun render(graphics: GuiGraphicsExtractor) {
         config.renderer?.invoke(graphics)
