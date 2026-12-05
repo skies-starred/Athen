@@ -37,10 +37,14 @@ import com.mojang.blaze3d.GpuFormat
 import com.mojang.blaze3d.pipeline.BindGroupLayout
 import java.util.Optional
 *///? }
-//? if >= 26.3 {
-/*import com.mojang.renderpearl.api.pipeline.RenderPipeline
-import com.mojang.renderpearl.api.pipeline.ColorTargetState
-*///? }
+//? if 26.3
+//import com.mojang.renderpearl.api.pipeline.RenderPipeline
+//? if >= 26.3
+//import com.mojang.renderpearl.api.pipeline.ColorTargetState
+//? if >= 26.4 {
+/*import com.mojang.renderpearl.api.pipeline.PrimitiveTopology
+import net.minecraft.client.renderer.RenderPassLayouts
+*///?}
 
 @LoadableAthenModule
 object MotionBlur : Module(
@@ -60,9 +64,15 @@ object MotionBlur : Module(
     private val `movement$blur` by movement.slider("Blur strength", 1f, 0.1f, 3f, double = true)
     private val `movement$max` by movement.slider("Max blur", 0.06f, 0.01f, 0.20f, double = true)
 
-    private val PIPELINE: RenderPipeline = RenderPipelines.register(
-        RenderPipeline.builder(RenderPipelines.POST_PROCESSING_SNIPPET)
+    private val PIPELINE: RenderPipeline = run {
+        //? if >= 26.4 {
+        /*val builder = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
+            .withPrimitiveTopology(PrimitiveTopology.TRIANGLES)
+        *///?} else {
+        val builder = RenderPipeline.builder(RenderPipelines.POST_PROCESSING_SNIPPET)
+        //?}
             .withLocation(Identifier.fromNamespaceAndPath("athen", "motion_blur"))
+            //~ if >= 26.4 'core/screenquad' -> 'core/screentriangle'
             .withVertexShader(ResourceAPI.minecraft("core/screenquad"))
             .withFragmentShader(ResourceAPI.identify("core/level/blur/motion_blur"))
             //? if >= 26.3 {
@@ -85,7 +95,10 @@ object MotionBlur : Module(
             .withColorTargetState(ColorTargetState.DEFAULT)
             .withCull(false)
             .build()
-    )
+
+        //~ if >= 26.4 'RenderPipelines.register(builder)' -> 'builder'
+        RenderPipelines.register(builder)
+    }
 
     private var scratch: RenderTarget? = null
     private var rotation: Matrix4f? = null
@@ -209,10 +222,15 @@ object MotionBlur : Module(
     }
 
     private fun CommandEncoder.extract(buffer: GpuBuffer, target: GpuTextureView, color: GpuTextureView, depth: GpuTextureView) {
+        //? if >= 26.4 {
+        /*val pass = createRenderPass({ "Motion Blur Render Pass" }, RenderPassLayouts.COLOR_ONLY, target, Optional.empty())
+        pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE, pass.activeSubpass()))
+        *///?} else {
         //~ if >= 26.2 'OptionalInt' -> 'Optional'
         val pass = createRenderPass({ "Motion Blur Render Pass" }, target, OptionalInt.empty())
         //~ if >= 26.3 'pass.setPipeline(PIPELINE)' -> 'pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE))'
         pass.setPipeline(PIPELINE)
+        //?}
         RenderSystem.bindDefaultUniforms(pass)
         //~ if >= 26.3 'bindTexture' -> 'setUniform'
         pass.bindTexture("InSampler", color, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))

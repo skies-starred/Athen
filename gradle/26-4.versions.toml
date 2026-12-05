@@ -1,0 +1,22 @@
+[versions]
+minecraft = "26.4-rc-1"
+compatibility = "26.4.x"
+fabric-api = "0.168.1+26.4"
+
+modmenu = "5xASz6Ap"
+caxton = "42eTW09E"
+gnetum = "UfGYBDhB"
+entityculling = "iiF6U3Ne"
+exordium = "IK5p5vrB"
+iris = "oaD6KQls"
+
+[libraries]
+minecraft = { module = "com.mojang:minecraft", version.ref = "minecraft" }
+fabric-api = { module = "net.fabricmc.fabric-api:fabric-api", version.ref = "fabric-api" }
+
+modmenu = { module = "maven.modrinth:modmenu", version.ref = "modmenu" }
+caxton = { module = "maven.modrinth:caxton", version.ref = "caxton" }
+gnetum = { module = "maven.modrinth:gnetum", version.ref = "gnetum" }
+entityculling = { module = "maven.modrinth:entityculling", version.ref = "entityculling" }
+exordium = { module = "maven.modrinth:exordium", version.ref = "exordium" }
+iris = { module = "maven.modrinth:iris", version.ref = "iris" }

@@ -1,6 +1,19 @@
 name: Build and Notify
 on:
   push:
+    branches: ["master"]
+    paths:
+      - '.github/workflows/build.yml'
+      - 'gradle/**'
+      - 'src/**'
+      - '.gitattributes'
+      - 'LICENSE'
+      - 'build.gradle.kts'
+      - 'gradle.properties'
+      - 'gradlew'
+      - 'gradlew.bat'
+      - 'settings.gradle.kts'
+      - 'stonecutter.gradle.kts'
 
 jobs:
   build:
@@ -29,26 +42,23 @@ jobs:
       - name: Build with Gradle
         run: ./gradlew buildAndCollect --no-daemon
 
-      - name: Upload 26.1 jar
-        uses: actions/upload-artifact@v7
-        with:
-          path: build/libs/*/*+26.1.jar
-          archive: false
-          if-no-files-found: error
+      - name: Install artifact uploader
+        run: npm install --no-save @actions/artifact@6.3.1
 
-      - name: Upload 26.2 jar
-        uses: actions/upload-artifact@v7
+      - name: Upload jars
+        uses: actions/github-script@v8
         with:
-          path: build/libs/*/*+26.2.jar
-          archive: false
-          if-no-files-found: error
+          script: |
+            require('node:fs').writeFileSync('upload.mjs', `
+              import { DefaultArtifactClient } from '@actions/artifact';
+              import { globSync } from 'node:fs';
+              import { basename, dirname, resolve } from 'node:path';
 
-      - name: Upload 26.3 jar
-        uses: actions/upload-artifact@v7
-        with:
-          path: build/libs/*/*+26.3.jar
-          archive: false
-          if-no-files-found: error
+              const artifact = new DefaultArtifactClient();
+              for (const file of globSync('build/libs/*/*.jar', { exclude: ['**/*-sources*.jar'] }).map(file => resolve(file)))
+                await artifact.uploadArtifact(basename(file), [file], dirname(file), { skipArchive: true });
+            `);
+            await import(require('node:url').pathToFileURL(require('node:path').resolve('upload.mjs')).href);
 
       - name: Notify Discord
         env:

@@ -19,6 +19,10 @@ stonecutter parameters {
         string(current.parsed >= "26.3") {
             replace("#moj_import", "#include")
         }
+
+        string(current.parsed >= "26.4") {
+            replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+        }
     }
 }
 

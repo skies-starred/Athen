@@ -14,11 +14,13 @@ import static foo.starred.kontext.abstraction.client.extension.MinecraftClientEx
 
 @Mixin(MouseHandler.class)
 public class MouseHandlerMixin {
+    //? if <= 26.3 {
     @Shadow
     private double xpos;
 
     @Shadow
     private double ypos;
+    //?}
 
     @Inject(method = "getScaledXPos(Lcom/mojang/blaze3d/platform/Window;D)D", at = @At("HEAD"), cancellable = true)
     private static void athen$getScaledXPos(Window window, double x, CallbackInfoReturnable<Double> cir) {
@@ -34,6 +36,7 @@ public class MouseHandlerMixin {
         cir.setReturnValue(athen$correct(y * athen$y(window), ContainerScale.getY0()));
     }
 
+    //? if <= 26.3 {
     @Inject(method = "xpos()D", at = @At("HEAD"), cancellable = true)
     private void athen$xpos(CallbackInfoReturnable<Double> cir) {
         if (!ContainerScale.getBool()) return;
@@ -51,6 +54,7 @@ public class MouseHandlerMixin {
         double y1 = athen$correct(this.ypos * y0, ContainerScale.getY0());
         cir.setReturnValue(y1 / y0);
     }
+    //?}
 
     @Unique
     private static double athen$x(Window window) {

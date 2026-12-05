@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(Screen.class)
 public class ScreenMixin {
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("HEAD"), cancellable = true)
+    //~ if >= 26.4 'GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, CallbackInfo ci'
     private void athen$renderWithTooltipAndSubtitles$pre(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         if (new GuiEvent.Render.Screen.Pre(graphics).post()) ci.cancel();
     }
@@ -24,6 +25,7 @@ public class ScreenMixin {
     }
 
     @Inject(method = "extractRenderStateWithTooltipAndSubtitles", at = @At("TAIL"))
+    //~ if >= 26.4 'GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, CallbackInfo ci'
     private void athen$renderWithTooltipAndSubtitles$post(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
         new GuiEvent.Render.Screen.Post(graphics).post();
     }

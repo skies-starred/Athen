@@ -6,13 +6,17 @@ import foo.starred.athen.modules.impl.render.radial.data.RadialSlot
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.navigation.ScreenRectangle
 import net.minecraft.client.gui.render.TextureSetup
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.client.renderer.state.gui.GuiElementRenderState
 import org.joml.Matrix3x2f
 import kotlin.math.*
 
+//? if >= 26.4 {
+/*import net.minecraft.client.gui.GuiPipeline
+*///?} else {
+import net.minecraft.client.renderer.RenderPipelines
 //~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.RenderPipeline
+//?}
 
 class RadialRenderState(
     graphics: GuiGraphicsExtractor,
@@ -36,7 +40,9 @@ class RadialRenderState(
         rect?.intersection(sr) ?: sr
     }
 
+    //~ if >= 26.4 'RenderPipeline' -> 'GuiPipeline'
     override fun pipeline(): RenderPipeline {
+        //~ if >= 26.4 'RenderPipelines.GUI' -> 'GuiPipeline.DEFAULT'
         return RenderPipelines.GUI
     }
 

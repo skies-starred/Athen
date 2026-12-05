@@ -30,6 +30,7 @@ object HudElementEditorUI : Screen("HUD Editor [Athen]".literal()) {
     private val active: HudElement?
         get() = dragging ?: _act.filter { it.render0 }.asReversed().firstOrNull { it.hovered(coordinate.x, coordinate.y) }
 
+    //~ if >= 26.4 'graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float' -> 'graphics: GuiGraphicsExtractor'
     override fun extractRenderState(graphics: GuiGraphicsExtractor, mouseX: Int, mouseY: Int, delta: Float) {
         HudRenderer.constrain()
 
@@ -111,6 +112,7 @@ object HudElementEditorUI : Screen("HUD Editor [Athen]".literal()) {
         Help.render(graphics, x1, y1)
         graphics.pose().popMatrix()
 
+        //~ if >= 26.4 'graphics, mouseX, mouseY, delta' -> 'graphics'
         super.extractRenderState(graphics, mouseX, mouseY, delta)
     }
 

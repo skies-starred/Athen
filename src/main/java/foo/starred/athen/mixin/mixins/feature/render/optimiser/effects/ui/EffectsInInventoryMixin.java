@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(EffectsInInventory.class)
 public class EffectsInInventoryMixin {
     @Inject(method = "extractRenderState", at = @At("HEAD"), cancellable = true)
+    //~ if >= 26.4 'GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, CallbackInfo ci'
     private void athen$renderEffects(GuiGraphicsExtractor graphics, int mouseX, int mouseY, CallbackInfo ci) {
         if (!RenderOptimiser.getEffects()) return;
 

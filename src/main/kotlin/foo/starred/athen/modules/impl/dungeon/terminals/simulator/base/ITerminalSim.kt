@@ -27,6 +27,9 @@ import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
 import kotlin.time.Duration.Companion.milliseconds
 
+//? if >= 26.4
+//import net.minecraft.client.gui.components.inventory.SlotWidget
+
 abstract class ITerminalSim(
     val type: TerminalType,
     val num: Int = type.slots,
@@ -76,6 +79,14 @@ abstract class ITerminalSim(
         for ((a, b) in i.withIndex()) if (b.item != Items.BLACK_STAINED_GLASS_PANE) PacketEvent.Process.Pre(ClientboundContainerSetSlotPacket(id - 1, 0, a, b)).post()
     }
 
+    //? if >= 26.4 {
+    /*public override fun slotClicked(slotWidget: SlotWidget?, slotId: Int, mouseButton: Int, type: ContainerInput) {
+        val slot = slotWidget?.slot() ?: return
+        slotClicked(slot, slotId, mouseButton, type)
+    }
+    *///?}
+
+    //~ if >= 26.4 'public override fun' -> 'fun'
     public override fun slotClicked(slot: Slot, slotId: Int, mouseButton: Int, type: ContainerInput) {
         if (slot.container != inv) return
         //~ if >= 26.2 'Items.BLACK_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.black()'

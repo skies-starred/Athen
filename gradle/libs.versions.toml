@@ -1,5 +1,5 @@
 [versions]
-loom = "1.17-SNAPSHOT"
+loom = "1.19-SNAPSHOT"
 kotlin = "2.4.10"
 
 devauth = "1.2.2"
@@ -13,10 +13,10 @@ hypixel-modapi-fabric = "1.0.2+build.1+mc26.1"
 kbus = "2026.09.3"
 kommand = "2026.09.2"
 klassgraph = "2026.10.1"
-kontext = "2026.11.4"
-cascade = "2026.11.3"
-parallax = "2026.11.1"
-updater = "2026.10.3"
+kontext = "2026.12.2"
+cascade = "2026.12.2"
+parallax = "2026.12.1"
+updater = "2026.12.1"
 
 [libraries]
 fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }

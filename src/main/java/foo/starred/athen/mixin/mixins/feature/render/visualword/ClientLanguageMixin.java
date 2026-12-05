@@ -94,6 +94,7 @@ public abstract class ClientLanguageMixin {
         athen$sb.setLength(0);
         athen$hash0 = 0;
 
+        //~ if >= 26.4 'visit(' -> 'visitWithoutResult('
         text.visit((style, str) -> {
             athen$sb.append(str);
             athen$hash0 = 31 * athen$hash0 + athen$hash(style);

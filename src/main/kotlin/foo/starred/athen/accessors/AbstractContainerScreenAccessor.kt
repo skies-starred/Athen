@@ -5,6 +5,7 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.world.inventory.Slot
 
 val AbstractContainerScreen<*>.hovered: Slot?
+    //~ if >= 26.4 '.hovered()' -> '.hovered()?.slot()'
     get() = (this as AbstractContainerScreenAccessor).hovered()
 
 val AbstractContainerScreen<*>.left: Int

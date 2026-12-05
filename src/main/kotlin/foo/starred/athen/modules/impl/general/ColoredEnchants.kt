@@ -15,6 +15,7 @@ import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.events.GuiEvent
 import foo.starred.athen.modules.Module
 import foo.starred.athen.utils.command
+import foo.starred.athen.utils.flatten
 import foo.starred.kontext.abstraction.chat.color.MinecraftColors
 import foo.starred.kontext.abstraction.client.impl.MinecraftClient
 import foo.starred.kontext.api.EMPTY_COMPONENT
@@ -140,7 +141,7 @@ object ColoredEnchants : Module(
                 if (found && plain.isEmpty()) break
                 if ("◆" in plain) continue
 
-                val parts = line.toFlatList()
+                val parts = line.flatten()
                 if (parts.firstOrNull()?.style?.color?.value == null) continue
 
                 val result = EMPTY_COMPONENT.copy()

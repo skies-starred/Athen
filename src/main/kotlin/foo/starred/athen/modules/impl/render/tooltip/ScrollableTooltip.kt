@@ -13,8 +13,13 @@ import net.minecraft.client.gui.Font
 import net.minecraft.client.gui.GuiGraphicsExtractor
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner
-import net.minecraft.client.renderer.RenderPipelines
 import net.minecraft.resources.Identifier
+
+//? if >= 26.4 {
+/*import net.minecraft.client.gui.GuiPipeline
+*///?} else {
+import net.minecraft.client.renderer.RenderPipelines
+//?}
 
 @LoadableAthenModule
 object ScrollableTooltip : Module(
@@ -110,6 +115,7 @@ object ScrollableTooltip : Module(
         pose.translate(xo.toFloat(), if (!`vertical$place`) yo.toFloat() else 0f)
 
         val bh = (if (yo > 0) mh - yo.toInt() else j + yo.toInt() + 8).coerceIn(0, guiHeight() - 20 - o)
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         blitSprite(RenderPipelines.GUI_TEXTURED, fn0(background), n - 12, o - 12, i + 24, (if (`vertical$place`) bh - 8 else j) + 24)
 
         val b = `vertical$place`
@@ -131,6 +137,7 @@ object ScrollableTooltip : Module(
 
         if (b) disableScissor()
 
+        //~ if >= 26.4 'RenderPipelines.GUI_TEXTURED' -> 'GuiPipeline.TEXTURED'
         blitSprite(RenderPipelines.GUI_TEXTURED, fn1(background), n - 12, o - 12, i + 24, (if (`vertical$place`) bh - 8 else j) + 24)
         pose.popMatrix()
     }

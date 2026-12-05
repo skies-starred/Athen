@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 //~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.ColorTargetState;
-//~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
+//~ if 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 //? if <= 26.1
 import com.mojang.blaze3d.vertex.VertexFormat;
@@ -30,7 +30,9 @@ public abstract class LivingEntityRendererMixin {
     @Unique
     private static final RenderType athen$renderType = RenderType.create(
             "starred_enderman",
+            //~ if >= 26.4 'RenderSetup.builder(' -> 'RenderSetup.nonOitBuilder('
             RenderSetup.builder(
+                            //~ if >= 26.4 'RenderPipelines.ENTITY_SNIPPET' -> 'RenderPipelines.MATRICES_FOG_SNIPPET'
                             RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
                                     .withLocation("athen/pipeline/enderman")
                                     .withVertexShader(ResourceAPI.INSTANCE.identify("core/level/entity/enderman"))
@@ -47,6 +49,10 @@ public abstract class LivingEntityRendererMixin {
                                     .withSampler("Sampler2")
                                     .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
                                     //?}
+                                    //? if >= 26.4 {
+                                    /*.withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.LIGHTING)
+                                    .withDepthStencilState(com.mojang.renderpearl.api.pipeline.DepthStencilState.DEFAULT)
+                                    *///?}
                                     .withShaderDefine("ALPHA_CUTOUT", 0.1f)
                                     .build()
                     )

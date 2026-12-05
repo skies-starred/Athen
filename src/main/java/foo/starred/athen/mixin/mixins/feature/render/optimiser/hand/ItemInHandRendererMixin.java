@@ -13,12 +13,17 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 //? if >= 26.3
 //import net.minecraft.client.renderer.state.level.PlayerRenderState;
+//? if >= 26.4
+//import net.minecraft.world.InteractionHand;
 
 //~ if >= 26.3 'ItemInHandRenderer' -> 'FirstPersonHandsAndItemsRenderer'
 @Mixin(ItemInHandRenderer.class)
 public class ItemInHandRendererMixin {
+    //~ if >= 26.4 'renderPlayerArm' -> 'submitPlayerArm'
     @Inject(method = "renderPlayerArm", at = @At("HEAD"), cancellable = true)
-    //? if >= 26.3 {
+    //? if >= 26.4 {
+    /*private void athen$renderPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, float f, float g, InteractionHand hand, HumanoidArm humanoidArm, PlayerRenderState playerRenderState, CallbackInfo ci) {
+    *///?} elif >= 26.3 {
     /*private void athen$renderPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, float f, float g, HumanoidArm humanoidArm, PlayerRenderState playerRenderState, CallbackInfo ci) {
     *///?} else {
     private void athen$renderPlayerArm(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int i, float f, float g, HumanoidArm humanoidArm, CallbackInfo ci) {
