@@ -148,7 +148,7 @@ object WatcherHelper : Module(
             val t = System.currentTimeMillis() - `blood$start`
             val t0 = Scheduler.ticks.server - `blood$start$t`
 
-            val d = (t / 1000).parseDuration(decimals = 1, short = true)
+            val d = (t / 1000.0).parseDuration(decimals = 1, short = true)
             val d0 = (t0 / 20.0).parseDuration(decimals = 1, short = true)
 
             "Watcher took <red>$d <gray>($d0) <r>to spawn all!".mod()
@@ -176,7 +176,7 @@ object WatcherHelper : Module(
         on<TickEvent.Client.End> {
             if (DungeonAPI.bloodKilledAll.value) return@on
 
-            `display$total` = ((System.currentTimeMillis() - `blood$start`) / 1000).parseDuration(decimals = 1, short = true)
+            `display$total` = ((System.currentTimeMillis() - `blood$start`) / 1000.0).parseDuration(decimals = 1, short = true)
             `display$total$t` = ((Scheduler.ticks.server - `blood$start$t`) / 20.0).parseDuration(decimals = 1, short = true)
         }.runWhen(DungeonAPI.bloodOpened)
 
@@ -190,7 +190,7 @@ object WatcherHelper : Module(
             val t = `blood$speak` - `blood$start`
             val t0 = `blood$speak$t` - `blood$start$t`
 
-            `display$speak` = (t / 1000).parseDuration(decimals = 1, short = true)
+            `display$speak` = (t / 1000.0).parseDuration(decimals = 1, short = true)
             `display$speak$t` = (t0 / 20.0).parseDuration(decimals = 1, short = true)
 
             if (!speak) return@on
@@ -229,7 +229,7 @@ object WatcherHelper : Module(
             val t = `blood$move` - `blood$start`
             val t0 = `blood$move$t` - `blood$start$t`
 
-            `display$move` = (t / 1000).parseDuration(decimals = 1, short = true)
+            `display$move` = (t / 1000.0).parseDuration(decimals = 1, short = true)
             `display$move$t` = (t0 / 20.0).parseDuration(decimals = 1, short = true)
 
             if (!move) return@on

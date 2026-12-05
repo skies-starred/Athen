@@ -28,7 +28,7 @@ object KuudraTimers : Module(
 
     private val d0 = Ticking(2) {
         if (KuudraAPI.phase != KuudraPhase.Supply) return@Ticking null
-        val t = (t0 - System.currentTimeMillis()).takeIf { it > 0 }?.div(1000) ?: return@Ticking fn0()
+        val t = (t0 - System.currentTimeMillis()).takeIf { it > 0 }?.div(1000.0) ?: return@Ticking fn0()
         s0(t.parseDuration(decimals = 1))
     }
 
@@ -57,7 +57,7 @@ object KuudraTimers : Module(
 
     private val d1 = Ticking(2) {
         if (KuudraAPI.phase != KuudraPhase.Build) return@Ticking null
-        val t = (t1 - System.currentTimeMillis()).takeIf { it > 0 }?.div(1000) ?: return@Ticking fn1()
+        val t = (t1 - System.currentTimeMillis()).takeIf { it > 0 }?.div(1000.0) ?: return@Ticking fn1()
         s1(t.parseDuration(decimals = 1))
     }
 

@@ -56,7 +56,7 @@ object SupplyWaypoints : Module(
             MinecraftMessages.display(
                 textStyle
                     .replace("#user", user)
-                    .replace("#time", KuudraPhase.Supply.durTime.div(1000).parseDuration(decimals = 1))
+                    .replace("#time", KuudraPhase.Supply.durTime.div(1000.0).parseDuration(decimals = 1))
                     .replace("#cur", cur)
                     .replace("#max", max)
                     .parse(true)

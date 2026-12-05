@@ -57,7 +57,7 @@ object FreshTools : Module(
             val r = 10_000 - (System.currentTimeMillis() - time)
             if (r <= 0) return@render fn()
 
-            MinecraftFontRenderer.extract(graphics, "Fresh: §c${(r / 1000).parseDuration(decimals = 1)}", 0, 0)
+            MinecraftFontRenderer.extract(graphics, "Fresh: §c${(r / 1000.0).parseDuration(decimals = 1)}", 0, 0)
         }
     }
 

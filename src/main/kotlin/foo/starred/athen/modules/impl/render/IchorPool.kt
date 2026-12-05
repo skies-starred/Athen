@@ -73,7 +73,7 @@ object IchorPool : Module(
 
             ParallaxCircle.frame(center, 8.0, color)
             ParallaxCircle.fill(center, 8.0, color.alpha(0.5f))
-            ParallaxText.string(t.div(1000).parseDuration(), center, textColor, depth = false, increase = true)
+            ParallaxText.string(t.div(1000.0).parseDuration(), center, textColor, depth = false, increase = true)
         }
     }
 

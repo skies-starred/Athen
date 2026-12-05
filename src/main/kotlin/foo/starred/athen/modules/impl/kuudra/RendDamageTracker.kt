@@ -34,7 +34,7 @@ object RendDamageTracker : Module(
             val player = client.player ?: return@on
             if (player.position().y > 30) return@on
             val damage = (diff * 9600).abbreviate()
-            val duration = (KuudraPhase.Kill.durTime / 1000).parseDuration(short = true, decimals = 1)
+            val duration = (KuudraPhase.Kill.durTime / 1000.0).parseDuration(short = true, decimals = 1)
 
             "Detected <red>$damage<r> damage at <yellow>$duration<r>!".mod()
         }

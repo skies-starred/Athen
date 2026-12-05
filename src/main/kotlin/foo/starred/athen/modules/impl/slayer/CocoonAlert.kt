@@ -45,7 +45,7 @@ object CocoonAlert : Module(
                 return@render
             }
 
-            MinecraftFontRenderer.extract(graphics, "Cocoon: §c${t.div(1000).parseDuration(decimals = 1)}", 0, 0)
+            MinecraftFontRenderer.extract(graphics, "Cocoon: §c${t.div(1000.0).parseDuration(decimals = 1)}", 0, 0)
         }
     }
 

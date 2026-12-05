@@ -95,22 +95,22 @@ object KuudraSplits : Module(
         val list = mutableListOf<FormattedCharSequence>()
 
         for (s in splits) {
-            val d0 = (s.durTime / 1000).parseDuration(decimals = 1)
+            val d0 = (s.durTime / 1000.0).parseDuration(decimals = 1)
             val d1 = (s.durTicks / 20.0).parseDuration(decimals = 1)
-            val pb = (PB.get(tier, s) / 1000).parseDuration(decimals = 1)
+            val pb = (PB.get(tier, s) / 1000.0).parseDuration(decimals = 1)
 
             list += s.style.prs(s.str(), d0, d1, pb).visualOrderText
         }
 
-        val d0 = (splits.sumOf { it.durTime } / 1000).parseDuration(decimals = 1)
+        val d0 = (splits.sumOf { it.durTime } / 1000.0).parseDuration(decimals = 1)
         val d1 = splits.sumOf { it.durTicks / 20.0 }.parseDuration(decimals = 1)
-        val pb = (PB.get(tier, null) / 1000).parseDuration(decimals = 1)
+        val pb = (PB.get(tier, null) / 1000.0).parseDuration(decimals = 1)
         list += (if (styleType == 1) overallStyle else generalStyle).prs("Overall", d0, d1, pb).visualOrderText
 
         if (!estimatePace || splits.none { it.started }) return@Ticking list
         val ms = splits.est(tier).takeIf { it != 0L } ?: return@Ticking list
 
-        list += estimateStyle.prs("Estimate", (ms / 1000).parseDuration(decimals = 1), "", "").visualOrderText
+        list += estimateStyle.prs("Estimate", (ms / 1000.0).parseDuration(decimals = 1), "", "").visualOrderText
         list
     }
 
@@ -129,12 +129,12 @@ object KuudraSplits : Module(
                 "<yellow>PBs for <red>Kuudra T$tier:".mod()
 
                 for (s in splits) {
-                    val pb = pbs[s]?.div(1000)?.parseDuration(decimals = 1) ?: continue
+                    val pb = pbs[s]?.div(1000.0)?.parseDuration(decimals = 1) ?: continue
                     val type = if (s == KuudraPhase.Fuel && tier >= KuudraTier.BURNING.int) "eaten" else null
                     MinecraftMessages.display(" <dark_gray>• <red>${s.str(type)}<r>: $pb")
                 }
 
-                val overall = PB.get(tier, null).div(1000).parseDuration(decimals = 1)
+                val overall = PB.get(tier, null).div(1000.0).parseDuration(decimals = 1)
                 MinecraftMessages.display(" <dark_gray>• <red>Overall<r>: $overall")
             }
         }
@@ -162,7 +162,7 @@ object KuudraSplits : Module(
                 "Split breakdown:".mod()
 
                 for (s in splits) {
-                    val t0 = (s.durTime / 1000).parseDuration(decimals = 1)
+                    val t0 = (s.durTime / 1000.0).parseDuration(decimals = 1)
                     val t1 = (s.durTicks / 20.0).parseDuration(decimals = 1)
                     val delta = pBs[s].let { if (it != null && it > 0) s.durTime - it else Long.MAX_VALUE }.strD()
 
@@ -173,7 +173,7 @@ object KuudraSplits : Module(
                 val d1 = splits.sumOf { it.durTicks / 20.0 }
                 val str = ov.let { if (it > 0) d0 - it else Long.MAX_VALUE }.strD()
 
-                val t0 = d0.div(1000).parseDuration(decimals = 1)
+                val t0 = d0.div(1000.0).parseDuration(decimals = 1)
                 val t1 = d1.parseDuration(decimals = 1)
 
                 MinecraftMessages.display(" <dark_gray>• <red>Overall<r>: $t0 <gray>[$t1]$str")
@@ -193,7 +193,7 @@ object KuudraSplits : Module(
 
         val f = this < 0
         val color = if (f) "<${MochaColorScheme.Green.argb}>" else "<${MochaColorScheme.Peach.argb}>"
-        val abs = abs(this).div(1000).parseDuration(decimals = 1)
+        val abs = abs(this).div(1000.0).parseDuration(decimals = 1)
 
         return " $color[${if (f) "-" else "+"}$abs]"
     }
