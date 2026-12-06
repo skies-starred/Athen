@@ -118,7 +118,7 @@ object Athen : ClientModInitializer {
         var debug: Boolean by JSON.boolean("debug")
 
         object Version {
-            val current: String = /*$ mod_version*/"0.4.3"
+            val current: String = /*$ mod_version*/"0.4.4"
 
             var last: String by JSON.string($$"version$last")
         }
