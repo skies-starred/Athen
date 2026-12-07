@@ -2,8 +2,7 @@
 
 package foo.starred.athen.api.skyblock.entity.duck
 
-import foo.starred.kontext.api.entity.extension.get
-import foo.starred.kontext.api.entity.resolver.impl.GenericKontextEntityDataResolver
+import foo.starred.kontext.api.format.extension.string.stripped
 import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.Entity
 import java.lang.ref.WeakReference
@@ -24,6 +23,6 @@ interface EntityDuck {
             get() = attached.mapNotNull { it.customName }
 
         val Entity.attachedStripped: List<String>
-            get() = attached.mapNotNull { it.get<GenericKontextEntityDataResolver.CUSTOM_NAME, String>() }
+            get() = attached.mapNotNull { it.customName?.stripped() }
     }
 }
