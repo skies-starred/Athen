@@ -5,11 +5,9 @@ import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.kuudra.KuudraAPI
 import foo.starred.athen.api.kuudra.enums.KuudraTier
 import foo.starred.athen.api.location.island.impl.PresetSkyBlockIsland
+import foo.starred.athen.api.scheduling.Ticking
 import foo.starred.athen.config.dsl.impl.category.ConfigCategory
 import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
-import foo.starred.athen.events.EntityEvent
-import foo.starred.athen.events.LocationEvent
-import foo.starred.athen.events.TickEvent
 import foo.starred.athen.events.WorldRenderEvent
 import foo.starred.athen.modules.Module
 import foo.starred.kontext.abstraction.client.extension.client
@@ -17,11 +15,12 @@ import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer
 import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
 import foo.starred.kontext.api.entity.extension.renderAABB
 import foo.starred.kontext.api.entity.extension.renderVec3
+import foo.starred.kontext.api.entity.extension.serverHealth
 import foo.starred.kontext.api.format.extension.number.abbreviate
 import foo.starred.kontext.api.text.parser.impl.parse
 import foo.starred.parallax.api.primitives.ParallaxBox
 import foo.starred.parallax.api.primitives.ParallaxText
-import net.minecraft.util.FormattedCharSequence
+import net.minecraft.network.chat.Component
 import net.minecraft.world.entity.LivingEntity
 import kotlin.math.abs
 
@@ -37,8 +36,14 @@ object KuudraInfo : Module(
     private val color by config.colorPicker("Color", MochaColorScheme.Peach.argb)
     private val hpOnKuudra by config.switch("Draw hp on boss", true)
 
-    private var display: FormattedCharSequence? = null
-    private var health: Float = 0f
+    private val display = Ticking(2) {
+        if (!KuudraAPI.inRun) return@Ticking null
+
+        val kuudra = KuudraAPI.kuudra ?: return@Ticking null
+        if (!kuudra.isAlive) return@Ticking null
+
+        kuudra.string()
+    }
 
     private val hud by config.hud("Kuudra HP") {
         val example = "<green>46.5m<gray>/<dark_red>240m <red>❤".parse().visualOrderText
@@ -53,78 +58,53 @@ object KuudraInfo : Module(
 
         render {
             if (!KuudraAPI.inRun) return@render
-            MinecraftFontRenderer.extract(graphics, display ?: return@render, 0, 0)
+            MinecraftFontRenderer.extract(graphics, display.value ?: return@render, 0, 0)
         }
     }
 
     init {
-        on<LocationEvent.Server.Connect> {
-            display = null
-            health = 0f
-        }
-
-        on<EntityEvent.Update.Health> {
-            if (!hud.state.value && !hpOnKuudra) return@on
-            if (!KuudraAPI.inRun) return@on
-            if (health == new) return@on
-            val e = KuudraAPI.kuudra?.takeIf { it == entity } ?: return@on
-
-            display = e.str()
-            health = new
-        }
-
-        on<TickEvent.Client.End> {
-            if (ticks % 10 != 0) return@on
-            if (!hud.state.value && !hpOnKuudra) return@on
-            if (!KuudraAPI.inRun) return@on
-            val kuudra = KuudraAPI.kuudra?.takeIf { it.health != health } ?: return@on
-
-            display = kuudra.str()
-            health = kuudra.health
-        }
-
         on<WorldRenderEvent.Extract> {
             render()
         }
     }
 
-    private fun LivingEntity.str(): FormattedCharSequence {
-        val s = health
-        val bool = KuudraAPI.tier == KuudraTier.INFERNAL && s <= 25_000
-        val m = if (bool) 240_000_000f else 100_000f
-        val h = if (bool) s * 9_600 else s // 240_000_000 / 25_000 = 9_600
-        val m0 = if (bool) "240M" else "100K"
+    private fun LivingEntity.string(): Component {
+        val health = serverHealth
+        val infernal = KuudraAPI.tier == KuudraTier.INFERNAL && health <= 25_000
+        val max = if (infernal) 240_000_000f else 100_000f
+        val current = if (infernal) health * 9_600 else health // 240_000_000 / 25_000 = 9_600
+        val string = if (infernal) "240M" else "100K"
 
-        val color = when (h / m) {
+        val color = when (current / max) {
             in 0.7..1.0 -> "<dark_red>"
             in 0.5..0.7 -> "<red>"
             in 0.3..0.5 -> "<green>"
             else -> "<dark_green>"
         }
 
-        return "$color${h.abbreviate()}<gray>/<dark_red>$m0 <red>❤".parse().visualOrderText
+        return "$color${current.abbreviate()}<gray>/<dark_red>$string <red>❤".parse()
     }
 
     private fun render() {
         if (!KuudraAPI.inRun) return
-        val k = KuudraAPI.kuudra ?: return
+        val kuudra = KuudraAPI.kuudra ?: return
 
         if (highlight) {
-            ParallaxBox.frame(k.renderAABB(), color, lineWidth)
+            ParallaxBox.frame(kuudra.renderAABB(), color, lineWidth)
         }
 
         if (hpOnKuudra) {
-            val text = display ?: return
-            val hw = k.bbWidth * 0.5
-            val hh = k.bbHeight * 0.5
+            val text = display.value ?: return
+            val width = kuudra.bbWidth * 0.5
+            val height = kuudra.bbHeight * 0.5
 
-            val c = k.renderVec3().add(0.0, hh, 0.0)
+            val vec3 = kuudra.renderVec3().add(0.0, height, 0.0)
+
             //~ if >= 26.2 'mainCamera' -> 'mainCamera()'
-            val d = client.gameRenderer.mainCamera.position().subtract(c)
+            val offset = client.gameRenderer.mainCamera.position().subtract(vec3)
+            val scale = minOf(fn(offset.x, width), fn(offset.y, height), fn(offset.z, width))
 
-            val t = minOf(fn(d.x, hw), fn(d.y, hh), fn(d.z, hw))
-
-            ParallaxText.formatted(text, c.add(d.scale(t + 0.1)), increase = true)
+            ParallaxText.component(text, vec3.add(offset.scale(scale + 0.1)), increase = true)
         }
     }
 
