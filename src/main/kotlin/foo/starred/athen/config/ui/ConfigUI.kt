@@ -103,10 +103,15 @@ object ConfigUI : CascadeScreen("Config UI [Athen]", CascadeGeometricResolution.
     init {
         command {
             executes {
-                if (!ModSettings.commandConfig) return@executes help()
+                if (!ModSettings.commandConfig) {
+                    help()
+                    return@executes
+                }
 
                 open()
-                "Opened the config! <gray>(use /athen help to view commands)".mod()
+                if (ModSettings.openMessage) {
+                    "Opened the config! <gray>(use /athen help to view commands)".mod()
+                }
             }
 
             "help" {
