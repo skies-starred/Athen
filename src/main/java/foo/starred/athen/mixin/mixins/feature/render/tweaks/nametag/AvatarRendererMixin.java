@@ -1,4 +1,4 @@
-package foo.starred.athen.mixin.mixins.feature.render.tweaks;
+package foo.starred.athen.mixin.mixins.feature.render.tweaks.nametag;
 
 import foo.starred.athen.modules.impl.render.RenderTweaks;
 import net.minecraft.client.player.LocalPlayer;
