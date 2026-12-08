@@ -54,8 +54,7 @@ object NumbersSolver : ITerminalSolver(TerminalType.NUMBERS) {
     override fun compute(items: List<ItemStack>) {
         list.clear()
 
-        //~ if >= 26.2 'Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.red()'
-        val a = items.indices.filter { items[it].item == Items.RED_STAINED_GLASS_PANE }.sortedBy { items[it].count }
+        val a = items.indices.filter { items[it].item == Items.STAINED_GLASS_PANE.red() }.sortedBy { items[it].count }
         for (b in a) {
             val c = items[b]
             counts[b] = c.count

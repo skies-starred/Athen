@@ -22,8 +22,7 @@ class NumbersSimulator : ITerminalSim(TerminalType.NUMBERS) {
     }
 
     override fun click(slot: Slot, button: Int) {
-        //~ if >= 26.2 'Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.red()'
-        if (slot.item.item != Items.RED_STAINED_GLASS_PANE) return
+        if (slot.item.item != Items.STAINED_GLASS_PANE.red()) return
         if (slot.containerSlot != min()?.containerSlot) return
 
         mapOf(slot.containerSlot to pane(slot.item.count, true)).a()
@@ -36,8 +35,7 @@ class NumbersSimulator : ITerminalSim(TerminalType.NUMBERS) {
 
         for (s in slots) {
             val it = s.item
-            //~ if >= 26.2 'Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.red()'
-            if (it.item != Items.RED_STAINED_GLASS_PANE) continue
+            if (it.item != Items.STAINED_GLASS_PANE.red()) continue
 
             val count = it.count
             if (count < m) {
@@ -50,14 +48,12 @@ class NumbersSimulator : ITerminalSim(TerminalType.NUMBERS) {
     }
 
     private fun c(): Boolean {
-        //~ if >= 26.2 'Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.red()'
-        for (s in slots) if (s.item.item == Items.RED_STAINED_GLASS_PANE) return false
+        for (s in slots) if (s.item.item == Items.STAINED_GLASS_PANE.red()) return false
         return true
     }
 
     private fun pane(number: Int, completed: Boolean = false): ItemStack =
-        //~ if >= 26.2 'Items.LIME_STAINED_GLASS_PANE else Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.lime() else Items.STAINED_GLASS_PANE.red()'
-        ItemStack(if (completed) Items.LIME_STAINED_GLASS_PANE else Items.RED_STAINED_GLASS_PANE, number).apply {
+        ItemStack(if (completed) Items.STAINED_GLASS_PANE.lime() else Items.STAINED_GLASS_PANE.red(), number).apply {
             set(DataComponents.CUSTOM_NAME, if (completed) EMPTY_COMPONENT else Component.literal("§a$number"))
         }
 }

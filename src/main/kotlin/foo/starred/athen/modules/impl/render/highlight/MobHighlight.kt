@@ -33,10 +33,8 @@ import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.decoration.ArmorStand
 import net.minecraft.world.phys.AABB
 
-//? if >= 26.2 {
-/*import net.minecraft.core.registries.BuiltInRegistries
+import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
-*///? }
 
 @LoadableAthenModule
 @AthenModuleScope(skyblock = true)
@@ -81,8 +79,7 @@ object MobHighlight : Module(
 
             "highlight" / "add" / "typed" / string("color") / int("maxHp") / string("type") {
                 val t0 = string("type")
-                //~ if >= 26.2 'EntityType.byString(t0)' -> 'BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0))'
-                val type = EntityType.byString(t0).orElse(null) ?: return@string
+                val type = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0)).orElse(null) ?: return@string
                 val c0 = string("color")
                 val color = c0.removePrefix("#").toInt(16)
                 val max = int("maxHp")
@@ -93,8 +90,7 @@ object MobHighlight : Module(
 
             "highlight" / "add" / "typed" / string("color") / string("type") {
                 val t0 = string("type")
-                //~ if >= 26.2 'EntityType.byString(t0)' -> 'BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0))'
-                val type = EntityType.byString(t0).orElse(null) ?: return@string
+                val type = BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0)).orElse(null) ?: return@string
                 val c0 = string("color")
                 val color = c0.removePrefix("#").toInt(16)
 
@@ -111,8 +107,7 @@ object MobHighlight : Module(
 
             "highlight" / "remove" / "typed" / string("type") {
                 val t0 = string("type")
-                //~ if >= 26.2 'EntityType.byString(t0)' -> ' BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0))'
-                val type = EntityType.byString(t0).orElse(null) ?: return@string
+                val type =  BuiltInRegistries.ENTITY_TYPE.getOptional(Identifier.tryParse(t0)).orElse(null) ?: return@string
 
                 e1.update { removeIf { it.type == type } }
                 "Removed highlight for <red>\"$t0\"<r>!".mod()
@@ -234,15 +229,13 @@ object MobHighlight : Module(
         }
 
         on<InputEvent.Keyboard.Press> {
-            //~ if >= 26.2 'client.screen' -> 'client.gui.screen()'
-            if (client.screen != null) return@on
+            if (client.gui.screen() != null) return@on
             if (keyEvent.key() != keybind.value) return@on
             fn()
         }
 
         on<InputEvent.Mouse.Press> {
-            //~ if >= 26.2 'client.screen' -> 'client.gui.screen()'
-            if (client.screen != null) return@on
+            if (client.gui.screen() != null) return@on
             if (buttonInfo.button() != keybind.value) return@on
             fn()
         }

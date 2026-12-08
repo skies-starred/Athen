@@ -1,6 +1,7 @@
 package foo.starred.athen.mixin.mixins.event.gui.screen;
 
 import foo.starred.athen.events.GuiEvent;
+import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import org.jetbrains.annotations.Nullable;
@@ -10,13 +11,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//~ if >= 26.2 'client.Minecraft' -> 'client.gui.Gui'
-@Mixin(net.minecraft.client.Minecraft.class)
-public class MinecraftMixin {
+@Mixin(Gui.class)
+public class GuiMixin {
     @Shadow
     @Nullable
-    //~ if >= 26.2 'public' -> 'private'
-    public Screen screen;
+    private Screen screen;
 
     @Inject(method = "setScreen", at = @At("HEAD"))
     private void athen$setScreen(Screen screen, CallbackInfo ci) {

@@ -16,24 +16,21 @@ class PanesSimulator : ITerminalSim(TerminalType.PANES) {
     }
 
     override fun click(slot: Slot, button: Int) {
-        //~ if >= 26.2 'Items.LIME_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.lime()'
-        mapOf(slot.containerSlot to pane(slot.item.item != Items.LIME_STAINED_GLASS_PANE)).a()
+        mapOf(slot.containerSlot to pane(slot.item.item != Items.STAINED_GLASS_PANE.lime())).a()
         if (c()) SimulatorMenu.a()
     }
 
     private fun c(): Boolean {
         for (s in slots) {
             val it = s.item.item
-            //~ if >= 26.2 'it != Items.BLACK_STAINED_GLASS_PANE && it == Items.RED_STAINED_GLASS_PANE' -> 'it != Items.STAINED_GLASS_PANE.black() && it == Items.STAINED_GLASS_PANE.red()'
-            if (it != Items.BLACK_STAINED_GLASS_PANE && it == Items.RED_STAINED_GLASS_PANE) return false
+            if (it != Items.STAINED_GLASS_PANE.black() && it == Items.STAINED_GLASS_PANE.red()) return false
         }
 
         return true
     }
 
     private fun pane(bool: Boolean): ItemStack =
-        //~ if >= 26.2 'Items.LIME_STAINED_GLASS_PANE else Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.lime() else Items.STAINED_GLASS_PANE.red()'
-        ItemStack(if (bool) Items.LIME_STAINED_GLASS_PANE else Items.RED_STAINED_GLASS_PANE).apply {
+        ItemStack(if (bool) Items.STAINED_GLASS_PANE.lime() else Items.STAINED_GLASS_PANE.red()).apply {
             set(DataComponents.CUSTOM_NAME, EMPTY_COMPONENT)
         }
 }

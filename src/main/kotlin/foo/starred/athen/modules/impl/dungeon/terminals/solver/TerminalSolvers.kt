@@ -16,9 +16,9 @@ import foo.starred.athen.modules.impl.dungeon.terminals.solver.impl.MelodySolver
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.client.extension.boundKey
 import foo.starred.kontext.abstraction.client.extension.client
+import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.input.impl.KeyboardInputState
 import foo.starred.kontext.abstraction.input.impl.MouseInputState
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen
 import net.minecraft.network.protocol.game.ClientboundSoundPacket
 import net.minecraft.sounds.SoundEvents
 
@@ -164,8 +164,7 @@ object TerminalSolvers : Module(
 
             b.pending = false
             b.resync()
-            //~ if >= 26.2 'client.screen' -> 'client.gui.screen()'
-            b.update((client.screen as? AbstractContainerScreen<*>)?.menu?.items?.subList(0, a.slots) ?: return@on)
+            b.update(MinecraftGui.container?.menu?.items?.subList(0, a.slots) ?: return@on)
         }.runWhen(TerminalAPI.opened)
 
         on<DungeonEvent.Terminal.Update> {

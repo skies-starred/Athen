@@ -16,8 +16,7 @@ import foo.starred.parallax.api.primitives.ParallaxText
 import net.minecraft.core.BlockPos
 import net.minecraft.world.phys.AABB
 
-//? if >= 26.2
-//import net.minecraft.world.phys.Vec3
+import net.minecraft.world.phys.Vec3
 
 @LoadableAthenModule
 object TerminalWaypoints : Module(
@@ -128,8 +127,7 @@ object TerminalWaypoints : Module(
                 val aabb = t.aabb1
 
                 ParallaxBox.frame(aabb, color, depth = depthTest)
-                //~ if >= 26.2 't.positions.last().center' -> 'Vec3.atCenterOf(t.positions.last())'
-                if (showText) ParallaxText.string(t.defaultClass.str(), t.positions.last().center, depth = depthTest)
+                if (showText) ParallaxText.string(t.defaultClass.str(), Vec3.atCenterOf(t.positions.last()), depth = depthTest)
             }
         }.runWhen(r)
 

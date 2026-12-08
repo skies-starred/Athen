@@ -15,9 +15,7 @@ import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.resolver.impl.GenericKontextItemDataResolver
 import foo.starred.kontext.api.lazy.RefreshableLazy
 import net.minecraft.world.entity.monster.Giant
-
-//~ if >= 26.2 'monster.MagmaCube' -> 'monster.cubemob.MagmaCube'
-import net.minecraft.world.entity.monster.MagmaCube
+import net.minecraft.world.entity.monster.cubemob.MagmaCube
 
 @LoadableAthenModule
 object KuudraAPI {

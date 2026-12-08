@@ -7,7 +7,6 @@ modmenu = "njXb639R"
 caxton = "wVI9Rvrv"
 gnetum = "YvTVbBOC"
 entityculling = "iiF6U3Ne"
-exordium = "IK5p5vrB"
 iris = "oaD6KQls"
 
 [libraries]
@@ -18,5 +17,4 @@ modmenu = { module = "maven.modrinth:modmenu", version.ref = "modmenu" }
 caxton = { module = "maven.modrinth:caxton", version.ref = "caxton" }
 gnetum = { module = "maven.modrinth:gnetum", version.ref = "gnetum" }
 entityculling = { module = "maven.modrinth:entityculling", version.ref = "entityculling" }
-exordium = { module = "maven.modrinth:exordium", version.ref = "exordium" }
 iris = { module = "maven.modrinth:iris", version.ref = "iris" }

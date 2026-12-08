@@ -10,17 +10,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//~ if >= 26.2 'Quaternionf' -> 'Quaternionfc'
-import org.joml.Quaternionf;
-//~ if >= 26.2 'Vector3f' -> 'Vector3fc'
-import org.joml.Vector3f;
+import org.joml.Quaternionfc;
+import org.joml.Vector3fc;
 
 @Mixin(value = GuiGraphicsExtractor.class, priority = Integer.MAX_VALUE)
 public class GuiGraphicsExtractorMixin {
     @Inject(method = "entity", at = @At("HEAD"), cancellable = true)
-    //~ if >= 26.2 'Vector3f' -> 'Vector3fc'
-    //~ if >= 26.2 'Quaternionf' -> 'Quaternionfc'
-    private void athen$entity(EntityRenderState renderState, float scale, Vector3f translation, Quaternionf rotation, Quaternionf overrideCameraAngle, int x0, int y0, int x1, int y1, CallbackInfo ci) {
+    private void athen$entity(EntityRenderState renderState, float scale, Vector3fc translation, Quaternionfc rotation, Quaternionfc overrideCameraAngle, int x0, int y0, int x1, int y1, CallbackInfo ci) {
         if (!ContainerScale.getBool()) return;
 
         double scale1 = ContainerScale.INSTANCE.getScale();

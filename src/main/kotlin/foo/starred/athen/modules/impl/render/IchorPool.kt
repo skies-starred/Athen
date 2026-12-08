@@ -55,8 +55,7 @@ object IchorPool : Module(
             if ("Casting Spell: Ichor Pool!" != stripped) return@on
 
             val n = client.player?.blockPosition() ?: return@on
-            //~ if >= 26.2 'n.center' -> 'Vec3.atCenterOf(n)'
-            pos = n.center.add(0.0, 0.1, 0.0)
+            pos = Vec3.atCenterOf(n).add(0.0, 0.1, 0.0)
             time = System.currentTimeMillis()
 
             val str = "${n.x} ${n.y} ${n.z}"

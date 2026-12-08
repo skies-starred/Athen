@@ -49,8 +49,7 @@ object FabricEventDispatcher {
 
         ClientTickEvents.END_CLIENT_TICK.register { _ ->
             TickEvent.Client.End.post()
-            //~ if >= 26.2 'client.isSingleplayer' -> 'client.singleplayerServer != null'
-            if (client.isSingleplayer) TickEvent.Server.post()
+            if (!client.isMultiplayerServer) TickEvent.Server.post()
         }
 
         ItemTooltipCallback.EVENT.register { stack, _, _, lines ->

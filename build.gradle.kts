@@ -30,7 +30,6 @@ dependencies {
     compileOnly(lib["caxton"])
     compileOnly(lib["gnetum"])
     compileOnly(lib["entityculling"])
-    compileOnly(lib["exordium"])
     compileOnly(lib["iris"])
 
     implementation(lib["modmenu"])

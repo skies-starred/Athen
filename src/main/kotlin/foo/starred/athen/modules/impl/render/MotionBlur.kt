@@ -30,13 +30,11 @@ import com.mojang.blaze3d.systems.CommandEncoder
 import com.mojang.blaze3d.textures.FilterMode
 //~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.textures.GpuTextureView
-//? if >= 26.2 {
-/*//~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
+//~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.GpuFormat
 //~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.BindGroupLayout
 import java.util.Optional
-*///? }
 //? if 26.3
 //import com.mojang.renderpearl.api.pipeline.RenderPipeline
 //? if >= 26.3
@@ -81,16 +79,12 @@ object MotionBlur : Module(
                 .withUniform("DepthSampler", UniformType.COMBINED_IMAGE_SAMPLER)
                 .withUniform("MotionBlurConfig", UniformType.UNIFORM_BUFFER)
                 .build())
-            *///?} elif 26.2 {
-            /*.withBindGroupLayout(BindGroupLayout.builder()
+            *///?} else {
+            .withBindGroupLayout(BindGroupLayout.builder()
                 .withSampler("InSampler")
                 .withSampler("DepthSampler")
                 .withUniform("MotionBlurConfig", UniformType.UNIFORM_BUFFER)
                 .build())
-            *///? } else {
-            .withSampler("InSampler")
-            .withSampler("DepthSampler")
-            .withUniform("MotionBlurConfig", UniformType.UNIFORM_BUFFER)
             //?}
             .withColorTargetState(ColorTargetState.DEFAULT)
             .withCull(false)
@@ -119,16 +113,14 @@ object MotionBlur : Module(
             return
         }
 
-        //~ if >= 26.2 'mainRenderTarget' -> 'gameRenderer.mainRenderTarget()'
-        val render = client.mainRenderTarget
+        val render = client.gameRenderer.mainRenderTarget()
         val width = render.width
         val height = render.height
 
         if (width <= 0) return
         if (height <= 0) return
 
-        //~ if >= 26.2 'gameRenderState' -> 'gameRenderState()'
-        val camera = client.gameRenderer.gameRenderState.levelRenderState.cameraRenderState
+        val camera = client.gameRenderer.gameRenderState().levelRenderState.cameraRenderState
         val rotation1 = Matrix4f(camera.viewRotationMatrix)
         val position1 = camera.pos
         val rotation0 = rotation?.also { rotation = rotation1 }
@@ -167,10 +159,8 @@ object MotionBlur : Module(
         current?.destroyBuffers()
         //? if >= 26.3 {
         /*val created = TextureTarget("Motion Blur Scratch", width, height, GpuFormat.RGBA8_UNORM, null)
-        *///?} elif 26.2 {
-        /*val created = TextureTarget("Motion Blur Scratch", width, height, false, GpuFormat.RGBA8_UNORM)
         *///?} else {
-        val created = TextureTarget("Motion Blur Scratch", width, height, false)
+        val created = TextureTarget("Motion Blur Scratch", width, height, false, GpuFormat.RGBA8_UNORM)
         //?}
         scratch = created
         return created
@@ -211,10 +201,8 @@ object MotionBlur : Module(
         data.putFloat(if (move) `movement$blur` else 0f)
 
         data.putFloat(1.0f)
-        //~ if >= 26.2 'data.putFloat(2.0f * inverted.m23())' -> 'data.putFloat(inverted.m23())'
-        data.putFloat(2.0f * inverted.m23())
-        //~ if >= 26.2 'data.putFloat(inverted.m33() - inverted.m23())' -> 'data.putFloat(inverted.m33())'
-        data.putFloat(inverted.m33() - inverted.m23())
+        data.putFloat(inverted.m23())
+        data.putFloat(inverted.m33())
         data.putFloat(if (move) `movement$max` else 0f)
         data.flip()
 
@@ -226,8 +214,7 @@ object MotionBlur : Module(
         /*val pass = createRenderPass({ "Motion Blur Render Pass" }, RenderPassLayouts.COLOR_ONLY, target, Optional.empty())
         pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE, pass.activeSubpass()))
         *///?} else {
-        //~ if >= 26.2 'OptionalInt' -> 'Optional'
-        val pass = createRenderPass({ "Motion Blur Render Pass" }, target, OptionalInt.empty())
+        val pass = createRenderPass({ "Motion Blur Render Pass" }, target, Optional.empty())
         //~ if >= 26.3 'pass.setPipeline(PIPELINE)' -> 'pass.setPipeline(RenderSystem.getCompiledPipeline(PIPELINE))'
         pass.setPipeline(PIPELINE)
         //?}
@@ -237,8 +224,7 @@ object MotionBlur : Module(
         //~ if >= 26.3 'bindTexture' -> 'setUniform'
         pass.bindTexture("DepthSampler", depth, RenderSystem.getSamplerCache().getClampToEdge(FilterMode.NEAREST))
         pass.setUniform("MotionBlurConfig", buffer.slice())
-        //~ if >= 26.2 'pass.draw(0, 3)' -> 'pass.draw(3, 1, 0, 0)'
-        pass.draw(0, 3)
+        pass.draw(3, 1, 0, 0)
         pass.close()
     }
 

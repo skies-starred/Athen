@@ -153,8 +153,7 @@ object SlayerNametags : Module(
 
         on<WorldRenderEvent.Extract> {
             if (entities.isEmpty()) return@on
-            //~ if >= 26.2 'mainCamera' -> 'mainCamera()'
-            val camera = client.gameRenderer.mainCamera.position()
+            val camera = client.gameRenderer.mainCamera().position()
 
             val bottom = position == 0
             val middle = position == 1

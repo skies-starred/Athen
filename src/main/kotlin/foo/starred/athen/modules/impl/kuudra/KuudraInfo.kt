@@ -100,8 +100,7 @@ object KuudraInfo : Module(
 
             val vec3 = kuudra.renderVec3().add(0.0, height, 0.0)
 
-            //~ if >= 26.2 'mainCamera' -> 'mainCamera()'
-            val offset = client.gameRenderer.mainCamera.position().subtract(vec3)
+            val offset = client.gameRenderer.mainCamera().position().subtract(vec3)
             val scale = minOf(fn(offset.x, width), fn(offset.y, height), fn(offset.z, width))
 
             ParallaxText.component(text, vec3.add(offset.scale(scale + 0.1)), increase = true)

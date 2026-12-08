@@ -9,15 +9,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-//~ if >= 26.2 'MultiBufferSource;' -> 'SubmitNodeCollector;'
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 
 @Mixin(ScreenEffectRenderer.class)
 public class ScreenEffectRendererMixin {
-    //~ if >= 26.2 'renderFire' -> 'submitFire'
-    @Inject(method = "renderFire", at = @At("HEAD"), cancellable = true)
-    //~ if >= 26.2 'MultiBufferSource' -> 'SubmitNodeCollector'
-    private static void athen$renderFire(PoseStack poseStack, MultiBufferSource bufferSource, TextureAtlasSprite sprite, CallbackInfo ci) {
+    @Inject(method = "submitFire", at = @At("HEAD"), cancellable = true)
+    private static void athen$submitFire(PoseStack poseStack, SubmitNodeCollector bufferSource, TextureAtlasSprite sprite, CallbackInfo ci) {
         if (!RenderOptimiser.getFire()) return;
 
         ci.cancel();

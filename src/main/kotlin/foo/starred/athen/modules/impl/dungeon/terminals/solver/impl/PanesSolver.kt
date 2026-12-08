@@ -40,8 +40,7 @@ object PanesSolver : ITerminalSolver(TerminalType.PANES) {
 
         for (i in ints) {
             if (i >= items.size) continue
-            //~ if >= 26.2 'Items.RED_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.red()'
-            if (items[i].item != Items.RED_STAINED_GLASS_PANE) continue
+            if (items[i].item != Items.STAINED_GLASS_PANE.red()) continue
             list.add(TerminalClick(i, 0))
         }
     }

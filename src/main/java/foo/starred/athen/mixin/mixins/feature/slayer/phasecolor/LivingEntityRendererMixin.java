@@ -22,8 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.mojang.blaze3d.pipeline.ColorTargetState;
 //~ if 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.RenderPipeline;
-//? if <= 26.1
-import com.mojang.blaze3d.vertex.VertexFormat;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class LivingEntityRendererMixin {
@@ -37,18 +35,11 @@ public abstract class LivingEntityRendererMixin {
                                     .withLocation("athen/pipeline/enderman")
                                     .withVertexShader(ResourceAPI.INSTANCE.identify("core/level/entity/enderman"))
                                     .withFragmentShader(ResourceAPI.INSTANCE.identify("core/level/entity/enderman"))
-                                    //? if >= 26.2 {
-                                    /*.withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2)
+                                    .withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.SAMPLER0_SAMPLER1_SAMPLER2)
                                     .withVertexBinding(0, DefaultVertexFormat.ENTITY)
                                     //~ if >= 26.3 'blaze3d' -> 'renderpearl.api.pipeline'
                                     .withPrimitiveTopology(com.mojang.blaze3d.PrimitiveTopology.QUADS)
                                     .withColorTargetState(ColorTargetState.DEFAULT)
-                                    *///?} else {
-                                    .withSampler("Sampler0")
-                                    .withSampler("Sampler1")
-                                    .withSampler("Sampler2")
-                                    .withVertexFormat(DefaultVertexFormat.ENTITY, VertexFormat.Mode.QUADS)
-                                    //?}
                                     //? if >= 26.4 {
                                     /*.withBindGroupLayout(net.minecraft.client.renderer.BindGroupLayouts.LIGHTING)
                                     .withDepthStencilState(com.mojang.renderpearl.api.pipeline.DepthStencilState.DEFAULT)

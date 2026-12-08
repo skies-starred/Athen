@@ -52,8 +52,7 @@ object ColorsSolver : ITerminalSolver(TerminalType.COLORS) {
 
         for (i in items.indices) {
             val s = items[i]
-            //~ if >= 26.2 'Items.BLACK_STAINED_GLASS_PANE' -> 'Items.STAINED_GLASS_PANE.black()'
-            if (s.item == Items.BLACK_STAINED_GLASS_PANE) continue
+            if (s.item == Items.STAINED_GLASS_PANE.black()) continue
             if (s.glint()) continue
             if (!s.matches(set)) continue
 
