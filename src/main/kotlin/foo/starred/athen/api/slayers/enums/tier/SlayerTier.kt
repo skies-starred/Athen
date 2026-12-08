@@ -20,6 +20,7 @@ enum class SlayerTier(val int: Int, private val _xp: Int) {
         fun find(string: String): SlayerTier? {
             if ("Atoned Horror" in string) return Five
             if ("Conjoined Brood" in string) return Five
+            if ("Packmaster Soul" in string) return Five
 
             val (level) = tierRegex.find(string)?.destructured ?: return null
             val i = level.parseRomanNumeral() ?: return null

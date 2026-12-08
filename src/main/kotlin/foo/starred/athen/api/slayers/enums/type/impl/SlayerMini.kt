@@ -49,6 +49,8 @@ enum class SlayerMini(override val display: String, val special: Boolean = false
     PACK_ENFORCER("Pack Enforcer"),
     SVEN_FOLLOWER("Sven Follower"),
     SVEN_ALPHA("Sven Alpha", true),
+    FOLLOWER_SOUL("Follower Soul"),
+    PRIMAL_SOUL("Primal Soul", true),
 
     VOIDLING_DEVOTEE("Voidling Devotee"),
     VOIDLING_RADICAL("Voidling Radical"),
