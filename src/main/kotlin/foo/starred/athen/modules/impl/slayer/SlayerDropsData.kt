@@ -27,6 +27,7 @@ import kotlin.math.min
 
 @LoadableAthenModule
 @AthenModuleScope(skyblock = true)
+// TODO: update data after mf update
 object SlayerDropsData : Module(
     "Slayer drops data",
     "Shows useful data about your slayer drop chances!",
