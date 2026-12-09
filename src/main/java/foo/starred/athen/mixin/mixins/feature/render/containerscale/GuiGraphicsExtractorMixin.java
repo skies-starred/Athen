@@ -4,14 +4,13 @@ import foo.starred.athen.modules.impl.render.ContainerScale;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import net.minecraft.client.renderer.state.gui.pip.GuiEntityRenderState;
+import org.joml.Quaternionfc;
+import org.joml.Vector3fc;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import org.joml.Quaternionfc;
-import org.joml.Vector3fc;
 
 @Mixin(value = GuiGraphicsExtractor.class, priority = Integer.MAX_VALUE)
 public class GuiGraphicsExtractorMixin {

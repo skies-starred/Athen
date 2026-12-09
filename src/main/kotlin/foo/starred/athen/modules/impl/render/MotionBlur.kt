@@ -34,7 +34,6 @@ import com.mojang.blaze3d.textures.GpuTextureView
 import com.mojang.blaze3d.GpuFormat
 //~ if >= 26.3 'blaze3d' -> 'renderpearl.api'
 import com.mojang.blaze3d.pipeline.BindGroupLayout
-import java.util.Optional
 //? if 26.3
 //import com.mojang.renderpearl.api.pipeline.RenderPipeline
 //? if >= 26.3
