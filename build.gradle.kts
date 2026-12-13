@@ -120,10 +120,11 @@ tasks {
 }
 
 fun DependencyHandlerScope.shadow(dep: Any, config: ExternalModuleDependency.() -> Unit = {}) {
-    val d = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
-    d.config()
-    include(d)
-    implementation(d)
+    val dependency = create((dep as? Provider<*>)?.get() ?: dep) as ExternalModuleDependency
+    dependency.config()
+
+    include(dependency)
+    implementation(dependency)
 }
 
 fun Provider<MinimalExternalModuleDependency>.find(): String {
