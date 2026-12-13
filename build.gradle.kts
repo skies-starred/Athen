@@ -97,10 +97,17 @@ publishing {
 
 tasks {
     processResources {
-        val r = mapOf("id" to mod("id"), "name" to mod("name"), "version" to mod("version"), "minecraft" to lib("compatibility"), "tweaker" to mod("tweaker"))
+        val properties = buildMap {
+            put("id", mod("id"))
+            put("name", mod("name"))
+            put("version", mod("version"))
+            put("tweaker", mod("tweaker"))
 
-        inputs.properties(r)
-        filesMatching("fabric.mod.json") { expand(r) }
+            put("minecraft", lib("compatibility"))
+        }
+
+        inputs.properties(properties)
+        filesMatching("fabric.mod.json") { expand(properties) }
     }
 
     register<Copy>("buildAndCollect") {
