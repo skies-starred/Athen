@@ -10,7 +10,7 @@ fabric-language-kotlin = "1.13.13+kotlin.2.4.10"
 hypixel-modapi = "1.0.2"
 hypixel-modapi-fabric = "1.0.2+build.1+mc26.1"
 
-kbus = "2026.09.3"
+kbus = "2026.12.1"
 kommand = "2026.09.2"
 klassgraph = "2026.10.1"
 kontext = "2026.12.2"
