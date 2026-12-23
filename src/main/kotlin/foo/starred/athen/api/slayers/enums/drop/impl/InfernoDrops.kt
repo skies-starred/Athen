@@ -7,7 +7,6 @@ import foo.starred.athen.api.slayers.enums.drop.base.ISlayerDropParser
 import foo.starred.athen.api.slayers.enums.drop.data.SlayerDropChance
 import foo.starred.athen.api.slayers.enums.drop.data.SlayerDropGrade
 import foo.starred.athen.api.slayers.enums.drop.data.SlayerDropParserType
-import foo.starred.athen.api.slayers.enums.drop.data.SlayerDropTable
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.Items
 
