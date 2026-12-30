@@ -4,13 +4,22 @@ package foo.starred.athen.modules.impl.render
 
 import foo.starred.athen.annotations.impl.AthenModuleScope
 import foo.starred.athen.annotations.impl.LoadableAthenModule
+import foo.starred.athen.compat.vanillahud.VanillaHudCompat
 import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.GuiEvent
+import foo.starred.athen.mixin.accessors.GuiGraphicsExtractorAccessor
 import foo.starred.athen.modules.Module
 import foo.starred.cascade.graphics.extensions.arc.ring
 import foo.starred.cascade.graphics.extensions.circle.circle
 import foo.starred.cascade.graphics.extensions.rectangle.hollow.hollowRectangle
 import foo.starred.cascade.graphics.extensions.rectangle.solid.rectangle
+import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
+import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
+import foo.starred.cascade.graphics.states.base.CascadeGuiElementRenderState
+import foo.starred.cascade.graphics.states.impl.arc.ArcRenderState
+import foo.starred.cascade.graphics.states.impl.circle.CircleRenderState
+import foo.starred.cascade.graphics.states.impl.rectangle.hollow.HollowRectangleRenderState
+import foo.starred.cascade.graphics.states.impl.rectangle.solid.SolidRectangleRenderState
 import foo.starred.kbus.extensions.runWhen
 import foo.starred.kontext.abstraction.chat.color.MinecraftColors
 import foo.starred.kontext.api.data.Observable.Companion.and
@@ -56,6 +65,12 @@ object ItemRarityBackground : Module(
         on<GuiEvent.Slots.Render.Hotbar.Pre> {
             graphics.fn(item, x, y)
         }.runWhen(mode.state.map { it == 1 } and hotbar.state)
+
+        on<GuiEvent.Items.Render.Pre> {
+            if (VanillaHudCompat.isHotbarCaptured() && VanillaHudCompat.isPolyComposeStacking(graphics)) {
+                graphics.fn(item, x, y)
+            }
+        }.runWhen(mode.state.map { it == 1 } and hotbar.state)
     }
 
     private fun GuiGraphicsExtractor.fn(item: ItemStack, x: Int, y: Int) {
@@ -65,6 +80,55 @@ object ItemRarityBackground : Module(
 
         val x = x.toFloat()
         val y = y.toFloat()
+
+        if (VanillaHudCompat.shouldSubmitDirect(this)) {
+            val state = (this as GuiGraphicsExtractorAccessor).guiRenderState()
+            val pose = Matrix3x2f(pose())
+            val scissor = scissorStack.peek()
+
+            when (render) {
+                0 -> {
+                    state.addGuiElement(
+                        SolidRectangleRenderState(pose, x, y, x + 16f, y + 16f, CascadeGeometricColor(color.alpha(fill)), scissor)
+                    )
+                }
+
+                1 -> {
+                    val bounds = CascadeGuiElementRenderState.bounds(x, y, x + 16f, y + 16f, pose, scissor)
+                    state.addGuiElement(
+                        HollowRectangleRenderState(pose, x, y, x + 16f, y + 16f, 1f, CascadeGeometricColor(color), CascadeGeometricRadius.ZERO, scissor, bounds)
+                    )
+                }
+
+                2 -> {
+                    state.addGuiElement(
+                        SolidRectangleRenderState(pose, x, y, x + 16f, y + 16f, CascadeGeometricColor(color.alpha(fill)), scissor)
+                    )
+                    val bounds = CascadeGuiElementRenderState.bounds(x, y, x + 16f, y + 16f, pose, scissor)
+                    state.addGuiElement(
+                        HollowRectangleRenderState(pose, x, y, x + 16f, y + 16f, 1f, CascadeGeometricColor(color), CascadeGeometricRadius.ZERO, scissor, bounds)
+                    )
+                }
+
+                3 -> {
+                    state.addGuiElement(
+                        CircleRenderState(pose, x + 8f, y + 8f, 8f, CascadeGeometricColor(color.alpha(fill)), scissor)
+                    )
+                }
+
+                4 -> {
+                    val cx = x + 8f
+                    val cy = y + 8f
+                    state.addGuiElement(
+                        CircleRenderState(pose, cx, cy, 8f, CascadeGeometricColor(color.alpha(fill)), scissor)
+                    )
+                    state.addGuiElement(
+                        ArcRenderState(pose, cx, cy, 7f, 8f, 0f, 360f, false, CascadeGeometricColor(color), scissor)
+                    )
+                }
+            }
+            return
+        }
 
         when (render) {
             0 -> {

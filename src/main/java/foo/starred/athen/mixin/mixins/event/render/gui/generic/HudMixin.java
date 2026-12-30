@@ -1,5 +1,6 @@
 package foo.starred.athen.mixin.mixins.event.render.gui.generic;
 
+import foo.starred.athen.compat.vanillahud.VanillaHudCompat;
 import foo.starred.athen.events.GuiEvent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.Hud;
@@ -46,12 +47,14 @@ public abstract class HudMixin {
     @Inject(method = "extractSlot", at = @At("HEAD"), cancellable = true)
     //~ if >= 26.4 'GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed, CallbackInfo ci'
     private void athen$renderSlot$pre(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
+        if (VanillaHudCompat.isCapturing()) return;
         if (new GuiEvent.Slots.Render.Hotbar.Pre(graphics, itemStack, x, y).post()) ci.cancel();
     }
 
     @Inject(method = "extractSlot", at = @At("TAIL"), cancellable = true)
     //~ if >= 26.4 'GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci' -> 'GuiGraphicsExtractor graphics, int x, int y, Player player, ItemStack itemStack, int seed, CallbackInfo ci'
     private void athen$renderSlot$post(GuiGraphicsExtractor graphics, int x, int y, DeltaTracker deltaTracker, Player player, ItemStack itemStack, int seed, CallbackInfo ci) {
+        if (VanillaHudCompat.isCapturing()) return;
         if (new GuiEvent.Slots.Render.Hotbar.Post(graphics, itemStack, x, y).post()) ci.cancel();
     }
 }
