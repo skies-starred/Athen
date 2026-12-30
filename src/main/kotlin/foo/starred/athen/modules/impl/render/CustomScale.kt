@@ -2,7 +2,7 @@ package foo.starred.athen.modules.impl.render
 
 import foo.starred.athen.annotations.impl.AthenModuleScope
 import foo.starred.athen.annotations.impl.LoadableAthenModule
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.WorldRenderEvent
 import foo.starred.athen.modules.Module
 import net.minecraft.client.player.LocalPlayer

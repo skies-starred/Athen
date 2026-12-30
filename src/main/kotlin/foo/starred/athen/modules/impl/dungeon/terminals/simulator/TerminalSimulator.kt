@@ -2,8 +2,8 @@ package foo.starred.athen.modules.impl.dungeon.terminals.simulator
 
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.messaging.impl.MessagingAPI.mod
-import foo.starred.athen.config.ConfigManager
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.events.LocationEvent
 import foo.starred.athen.events.TickEvent
 import foo.starred.athen.modules.Module
@@ -41,7 +41,7 @@ object TerminalSimulator : Module(
             if (!it) return@observe
 
             "Run \"/athen simulate terminals ping <ping>\" to change ping!".mod()
-            ConfigManager.update(_key, false)
+            AthenConfig.update(_key, false)
         }
 
         command {
@@ -50,7 +50,7 @@ object TerminalSimulator : Module(
             }
 
             "simulate" / "terminals" / "ping" / int("int") {
-                ConfigManager.update("$_key.ping", int("int").toString())
+                AthenConfig.update("$_key.ping", int("int").toString())
                 "Ping set to ${ping}ms".mod()
             }
 

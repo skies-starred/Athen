@@ -10,8 +10,7 @@ import foo.starred.athen.api.messaging.impl.MessagingAPI.mod
 import foo.starred.athen.api.skyblock.entity.duck.EntityDuck.Companion.parent
 import foo.starred.athen.api.skyblock.entity.impl.EntityAPI
 import foo.starred.athen.api.storage.JsonStore
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.InputEvent
 import foo.starred.athen.events.LocationEvent
 import foo.starred.athen.events.TickEvent
@@ -19,6 +18,7 @@ import foo.starred.athen.events.WorldRenderEvent
 import foo.starred.athen.modules.Module
 import foo.starred.athen.modules.impl.render.highlight.ui.MobHighlightGUI
 import foo.starred.athen.utils.command
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.chat.generic.MinecraftChat
 import foo.starred.kontext.abstraction.chat.message.MinecraftMessages
 import foo.starred.kontext.abstraction.client.extension.client

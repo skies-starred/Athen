@@ -1,8 +1,7 @@
 package foo.starred.athen.config.module.irc
 
 import com.mojang.blaze3d.platform.InputConstants
-import foo.starred.athen.config.ConfigManager
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.modules.impl.general.IRC
 import foo.starred.cascade.animation.extension.impl.animate
 import foo.starred.cascade.constraints.impl.data.PositionAlignment
@@ -24,6 +23,7 @@ import foo.starred.cascade.primitives.impl.TextPrimitive
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.api.format.extension.component.literal
 import foo.starred.kontext.api.text.parser.impl.parse
 import kotlin.time.Duration.Companion.milliseconds
@@ -90,7 +90,7 @@ object ConfigIrcUI : CascadeScreen("IRC [Athen]", CascadeGeometricResolution.FHD
             on<MouseEvent.Press> {
                 if (button != InputConstants.MOUSE_BUTTON_LEFT) return@on
 
-                ConfigManager.update(IRC.config.key, !IRC.enabled)
+                AthenConfig.update(IRC.config.key, !IRC.enabled)
                 update()
                 cancel()
             }

@@ -1,7 +1,6 @@
 package foo.starred.athen.modules.common.carry
 
 import com.mojang.blaze3d.platform.InputConstants
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.cascade.constraints.impl.data.PositionAlignment
 import foo.starred.cascade.constraints.impl.position.AlignPositionConstraint
 import foo.starred.cascade.constraints.impl.position.CenterPositionConstraint
@@ -23,6 +22,7 @@ import foo.starred.cascade.primitives.impl.TextPrimitive
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.api.format.extension.color.brighten
 import foo.starred.kontext.api.format.extension.component.literal
 import foo.starred.kontext.api.format.extension.time.parseDuration

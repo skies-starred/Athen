@@ -10,7 +10,6 @@ import foo.starred.athen.api.rendering.ui.components.impl.MultiCheckboxComponent
 import foo.starred.athen.api.rendering.ui.components.impl.MultiCheckboxComponent.Companion.multiCheckbox
 import foo.starred.athen.api.rendering.ui.components.impl.TextFieldComponent
 import foo.starred.athen.api.rendering.ui.components.impl.TextFieldComponent.Companion.textField
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.modules.impl.general.keybinds.Keybinds
 import foo.starred.athen.modules.impl.general.keybinds.Keybinds.add
 import foo.starred.athen.modules.impl.general.keybinds.Keybinds.update
@@ -36,6 +35,7 @@ import foo.starred.cascade.primitives.impl.RectanglePrimitive.Companion.rectangl
 import foo.starred.cascade.primitives.impl.TextPrimitive
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.screen.CascadeScreen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.input.impl.KeyboardInputState
 import foo.starred.kontext.abstraction.input.impl.MouseInputState
 import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer

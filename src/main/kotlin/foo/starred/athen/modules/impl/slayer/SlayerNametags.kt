@@ -8,7 +8,7 @@ import foo.starred.athen.api.skyblock.entity.duck.EntityDuck.Companion.attachedS
 import foo.starred.athen.api.skyblock.entity.duck.EntityDuck.Companion.parent
 import foo.starred.athen.api.slayers.data.SlayerInfo
 import foo.starred.athen.api.slayers.enums.type.impl.SlayerBoss
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.LocationEvent
 import foo.starred.athen.events.SlayerEvent
 import foo.starred.athen.events.TickEvent

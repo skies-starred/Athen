@@ -7,11 +7,11 @@ import foo.starred.athen.api.kuudra.enums.KuudraPod
 import foo.starred.athen.api.kuudra.enums.KuudraTier
 import foo.starred.athen.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.athen.api.messaging.impl.MessagingAPI.mod
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.*
 import foo.starred.athen.modules.Module
 import foo.starred.kbus.data.event.traits.KBusCancellableTrait
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.client.extension.client
 import foo.starred.kontext.abstraction.input.impl.GenericInputState
 import foo.starred.kontext.api.entity.extension.renderVec3

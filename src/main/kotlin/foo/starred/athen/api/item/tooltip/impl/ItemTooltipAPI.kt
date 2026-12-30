@@ -6,9 +6,9 @@ import com.mojang.blaze3d.platform.InputConstants
 import foo.starred.athen.accessors.hovered
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.item.tooltip.resolver.ItemTooltipDataResolver
-import foo.starred.athen.config.dsl.impl.builders.option.ConfigOptionBuilder
 import foo.starred.athen.events.GuiEvent
 import foo.starred.athen.events.core.on
+import foo.starred.konfig.dsl.builder.impl.option.KonfigOptionBuilder
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.api.item.extension.get
 import foo.starred.kontext.api.item.extension.set
@@ -55,7 +55,7 @@ object ItemTooltipAPI { // TODO: make this check the parent config of added keys
         }
     }
 
-    fun ConfigOptionBuilder<InputConstants.Key>.`watch$tooltip`(): ConfigOptionBuilder<InputConstants.Key> = apply {
+    fun KonfigOptionBuilder<InputConstants.Key>.`watch$tooltip`(): KonfigOptionBuilder<InputConstants.Key> = apply {
         resolve { `watched$tooltip`.add { it.value.value } }
     }
 }

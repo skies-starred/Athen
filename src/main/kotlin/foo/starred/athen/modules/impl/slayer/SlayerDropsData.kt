@@ -12,13 +12,13 @@ import foo.starred.athen.api.slayers.enums.drop.impl.*
 import foo.starred.athen.api.slayers.enums.tier.SlayerTier
 import foo.starred.athen.api.slayers.enums.type.impl.SlayerBoss
 import foo.starred.athen.api.storage.JsonStore
-import foo.starred.athen.config.ConfigManager
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.events.MessageEvent
 import foo.starred.athen.events.SlayerEvent
 import foo.starred.athen.modules.Module
 import foo.starred.kbus.extensions.runWhen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.chat.message.MinecraftMessages
 import foo.starred.kontext.api.format.extension.number.format
 import foo.starred.kontext.api.storage.impl.generic.extension.mutableMap
@@ -82,7 +82,7 @@ object SlayerDropsData : Module(
             val a0 = a.boss ?: return@on
             val b0 = b.lowercase()
 
-            ConfigManager.update(a0, (ISlayerDrop.Companion.Names.LOOKUP0[b0] as? Enum<*>)?.ordinal ?: return@on)
+            AthenConfig.update(a0, (ISlayerDrop.Companion.Names.LOOKUP0[b0] as? Enum<*>)?.ordinal ?: return@on)
             "Changed selected drop for <red>$a <r>to <red>$b<r>!".mod()
         }.runWhen(auto.state)
 

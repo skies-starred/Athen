@@ -6,7 +6,7 @@ import com.mojang.blaze3d.pipeline.*
 import com.mojang.blaze3d.systems.RenderSystem
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.storage.ResourceAPI
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.modules.Module
 import foo.starred.kontext.abstraction.client.extension.client
 import net.minecraft.client.renderer.RenderPipelines

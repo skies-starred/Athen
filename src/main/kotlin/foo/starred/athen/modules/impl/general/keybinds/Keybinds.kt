@@ -3,7 +3,7 @@ package foo.starred.athen.modules.impl.general.keybinds
 import com.mojang.blaze3d.platform.InputConstants
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.storage.JsonStore
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.InputEvent
 import foo.starred.athen.modules.Module
 import foo.starred.athen.modules.impl.general.keybinds.data.CategoryEntry

@@ -1,8 +1,8 @@
 package foo.starred.athen.modules.impl
 
 import foo.starred.athen.annotations.impl.LoadableAthenModule
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.ui.ConfigUI
+import foo.starred.athen.config.category.ConfigCategory
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.events.InputEvent
 import foo.starred.athen.modules.Module
 import foo.starred.kontext.abstraction.gui.MinecraftGui
@@ -28,9 +28,6 @@ object ModSettings : Module(
     val priceFetch = config.slider("Price re-fetch", 10, 5, 60, "minutes").unique("priceFetch")
 
     @JvmStatic
-    val hideGuis by config.switch("Hide GUIs in F1", true)
-
-    @JvmStatic
     val calculator by config.switch("Enable \"/calc\"", true).description("You will need to restart your game after toggling this option!")
 
     @JvmStatic
@@ -41,7 +38,7 @@ object ModSettings : Module(
             if (MinecraftGui.screen != null) return@on
             if (keyEvent.key != openConfig.value) return@on
 
-            ConfigUI.open()
+            MinecraftGui.screen(AthenConfig.ui)
         }
     }
 }

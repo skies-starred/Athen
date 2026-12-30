@@ -3,7 +3,7 @@
 package foo.starred.athen.modules.impl.general
 
 import foo.starred.athen.annotations.impl.LoadableAthenModule
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.InputEvent
 import foo.starred.athen.events.TickEvent
 import foo.starred.athen.modules.Module

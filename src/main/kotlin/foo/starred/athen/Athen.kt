@@ -10,16 +10,20 @@ import foo.starred.athen.api.network.http.AthenAPI
 import foo.starred.athen.api.network.http.WebAPI.request
 import foo.starred.athen.api.scheduling.Scheduler
 import foo.starred.athen.api.storage.JsonStore
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.config.module.irc.ConfigIrcUI
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.events.InternalEvent
 import foo.starred.athen.events.LocationEvent
 import foo.starred.athen.events.core.on
+import foo.starred.athen.modules.impl.ModSettings
+import foo.starred.athen.utils.command
 import foo.starred.kbus.impl.KBus
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.chat.generic.MinecraftChat
 import foo.starred.kontext.abstraction.chat.message.MinecraftMessages
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.api.EMPTY_COMPONENT
+import foo.starred.kontext.api.format.extension.component.literal
 import foo.starred.kontext.api.scheduling.scheduler.extensions.clientTicks
 import foo.starred.kontext.api.storage.impl.generic.extension.boolean
 import foo.starred.kontext.api.storage.impl.generic.extension.string
@@ -54,6 +58,32 @@ object Athen : ClientModInitializer {
         AthenAnnotationLoader.load()
 
         ModrinthUpdateSource("athen").init(Data.Version.current)
+
+        command {
+            executes {
+                if (!ModSettings.commandConfig) {
+                    help()
+                    return@executes
+                }
+
+                MinecraftGui.screen(AthenConfig.ui)
+                if (ModSettings.openMessage) {
+                    "Opened the config! <gray>(use /athen help to view commands)".mod()
+                }
+            }
+
+            "help" {
+                help()
+            }
+
+            "config" {
+                MinecraftGui.screen(AthenConfig.ui)
+            }
+
+            "hud" {
+                MinecraftGui.screen(AthenConfig.editor)
+            }
+        }
 
         on<LocationEvent.Server.Connect> {
             Scheduler.schedule(20.clientTicks, ::install)
@@ -91,6 +121,37 @@ object Athen : ClientModInitializer {
         MinecraftMessages.display("<gray><hover:<green>Click to open page!><click:url:https://patreon.com/starredskies>Want to help support the development for mods like Athen? Click here to open the Patreon :3")
         MinecraftMessages.display(divider)
         MinecraftMessages.display("<click:command:/athen toggle feature irc><dark_red><bold>Do you want to enable/disable the Athen IRC? Click here!")
+        MinecraftMessages.display(divider)
+    }
+
+    private fun help() {
+        val divider = ("§8§m" + MinecraftChat.repeat("-")).literal()
+
+        MinecraftMessages.display(divider)
+        MinecraftMessages.display(MinecraftChat.center("§bAthen Commands"))
+        MinecraftMessages.display(divider)
+
+        val commands = listOf(
+            "/athen config" to "Open the configuration menu",
+            "/athen hud" to "Open the HUD editor",
+            "/athen simulate terminals" to "Terminal simulator",
+            "/athen radial help" to "Info about radial menu",
+            "/athen visuals help" to "Info about visual words replacement",
+            "/athen carry help" to "Info about slayer carry commands",
+            "/athen dcarry help" to "Info about dungeon carry commands",
+            "/athen kcarry help" to "Info about kuudra carry commands",
+            "/athen clear chat" to "Clear the chat history",
+            "/athen stats <name>" to "View stats for any player",
+            "/athen times slayers" to "Shows the slayer kill times",
+            "/athen times kuudra <tier>" to "Shows the kuudra pbs",
+            "/athen toggle feature <featureKey>" to "Toggles the specified feature!",
+            "/athen irc help" to "View all IRC commands"
+        )
+
+        for ((command0, description) in commands) {
+            MinecraftMessages.display("  <${MochaColorScheme.Green.argb}>$command0 <dark_gray>- <gray>$description")
+        }
+
         MinecraftMessages.display(divider)
     }
 

@@ -3,19 +3,18 @@ package foo.starred.athen.modules.impl.dungeon.terminals
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.dungeon.DungeonAPI
 import foo.starred.athen.api.dungeon.data.DungeonClass
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.LocationEvent
 import foo.starred.athen.events.WorldRenderEvent
 import foo.starred.athen.modules.Module
 import foo.starred.athen.utils.aabb
 import foo.starred.kbus.extensions.runWhen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.api.data.Observable
 import foo.starred.parallax.api.primitives.ParallaxBox
 import foo.starred.parallax.api.primitives.ParallaxText
 import net.minecraft.core.BlockPos
 import net.minecraft.world.phys.AABB
-
 import net.minecraft.world.phys.Vec3
 
 @LoadableAthenModule

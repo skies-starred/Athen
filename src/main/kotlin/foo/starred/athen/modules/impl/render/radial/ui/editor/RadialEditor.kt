@@ -2,7 +2,6 @@
 
 package foo.starred.athen.modules.impl.render.radial.ui.editor
 
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.modules.impl.render.radial.RadialMenu
 import foo.starred.athen.modules.impl.render.radial.actions.IAction
 import foo.starred.athen.modules.impl.render.radial.data.RadialSlot
@@ -22,6 +21,7 @@ import foo.starred.cascade.primitives.impl.ContainerPrimitive.Companion.containe
 import foo.starred.cascade.primitives.impl.RectanglePrimitive.Companion.rectangle
 import foo.starred.cascade.primitives.impl.ScrollablePrimitive.Companion.scrollable
 import foo.starred.cascade.screen.CascadeScreen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 
 object RadialEditor : CascadeScreen("Radial Menu Editor [Athen]", CascadeGeometricResolution.FHD.of(2f)) {
     private var head: RadialHeader

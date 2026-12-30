@@ -14,6 +14,7 @@ kbus = "2026.12.1"
 kommand = "2026.09.2"
 klassgraph = "2026.10.1"
 kontext = "2026.12.4"
+konfig = "2026.12.2"
 cascade = "2026.12.2"
 parallax = "2026.12.3"
 updater = "2026.12.2"
@@ -30,9 +31,10 @@ hypixel-modapi-fabric = { module = "maven.modrinth:hypixel-mod-api", version.ref
 kbus = { module = "foo.starred:kbus", version.ref = "kbus" }
 kommand = { module = "foo.starred:kommand", version.ref = "kommand" }
 klassgraph = { module = "foo.starred:klassgraph", version.ref = "klassgraph" }
+kontext = { module = "foo.starred:kontext", version.ref = "kontext" }
+konfig = { module = "foo.starred:konfig", version.ref = "konfig" }
 cascade = { module = "foo.starred:cascade", version.ref = "cascade" }
 parallax = { module = "foo.starred:parallax", version.ref = "parallax" }
-kontext = { module = "foo.starred:kontext", version.ref = "kontext" }
 updater = { module = "foo.starred:updater", version.ref = "updater" }
 
 [plugins]

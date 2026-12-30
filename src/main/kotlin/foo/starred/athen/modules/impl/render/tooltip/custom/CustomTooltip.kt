@@ -6,13 +6,13 @@ import com.mojang.blaze3d.platform.InputConstants
 import foo.starred.athen.accessors.hovered
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.scheduling.Scheduler
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.GuiEvent
 import foo.starred.athen.modules.Module
 import foo.starred.athen.modules.impl.render.tooltip.custom.renderers.data.TooltipContext
 import foo.starred.athen.modules.impl.render.tooltip.custom.renderers.impl.CombinedTooltip
 import foo.starred.athen.modules.impl.render.tooltip.custom.renderers.impl.SeparatedTooltip
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.input.impl.GenericInputState
 import foo.starred.kontext.api.item.data.rarity.SkyBlockItemRarity

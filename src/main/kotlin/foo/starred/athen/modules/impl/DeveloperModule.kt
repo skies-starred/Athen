@@ -5,13 +5,13 @@ import foo.starred.athen.Athen
 import foo.starred.athen.accessors.hovered
 import foo.starred.athen.annotations.impl.LoadableAthenModule
 import foo.starred.athen.api.messaging.impl.MessagingAPI.mod
-import foo.starred.athen.config.ConfigManager
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.events.GuiEvent
 import foo.starred.athen.events.MessageEvent
 import foo.starred.athen.events.core.on
 import foo.starred.athen.utils.command
 import foo.starred.kbus.extensions.runWhen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.chat.generic.MinecraftChat
 import foo.starred.kontext.abstraction.client.impl.MinecraftClient
 import foo.starred.kontext.abstraction.gui.MinecraftGui
@@ -58,8 +58,8 @@ object DeveloperModule {
             "toggle" / "feature" / string("key") {
                 val key = string("key")
 
-                val b = ConfigManager.get(key) as? Boolean ?: return@string "Not a valid feature!".mod()
-                ConfigManager.update(key, !b)
+                val b = AthenConfig.get(key) as? Boolean ?: return@string "Not a valid feature!".mod()
+                AthenConfig.update(key, !b)
 
                 val s = key.replace(keyRegex, " $1").lowercase().replaceFirstChar { it.uppercase() }
                 "<${MochaColorScheme.Lavender.argb}>$s <gray>➤ ${if (b) "<red>Disabled" else "<green>Enabled"}".mod()

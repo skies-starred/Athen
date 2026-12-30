@@ -1,7 +1,6 @@
 package foo.starred.athen.modules.impl.render.radial.ui.components
 
 import com.mojang.blaze3d.platform.InputConstants
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.modules.impl.render.radial.RadialMenu
 import foo.starred.athen.modules.impl.render.radial.ui.editor.RadialEditor
 import foo.starred.athen.modules.impl.render.radial.ui.editor.RadialOverlay
@@ -16,6 +15,7 @@ import foo.starred.cascade.primitives.impl.ContainerPrimitive
 import foo.starred.cascade.primitives.impl.RectanglePrimitive
 import foo.starred.cascade.primitives.impl.RectanglePrimitive.Companion.rectangle
 import foo.starred.cascade.primitives.impl.RenderStatePrimitive.Companion.renderState
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 
 class RadialPreview(main: ContainerPrimitive) {
     var panel: RectanglePrimitive

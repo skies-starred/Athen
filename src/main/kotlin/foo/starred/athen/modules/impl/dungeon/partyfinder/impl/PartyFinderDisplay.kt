@@ -8,8 +8,7 @@ import foo.starred.athen.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.athen.api.profile.ProfileAPI
 import foo.starred.athen.api.profile.data.PlayerProfileStats
 import foo.starred.athen.api.scheduling.Scheduler
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.events.GuiEvent
 import foo.starred.athen.events.PacketEvent
 import foo.starred.athen.modules.Module
@@ -17,6 +16,7 @@ import foo.starred.athen.modules.impl.dungeon.partyfinder.data.PartyFinderSlotDa
 import foo.starred.athen.modules.impl.dungeon.partyfinder.enums.PartyFinderClassType
 import foo.starred.athen.modules.impl.dungeon.partyfinder.enums.PartyFinderSlotStatus
 import foo.starred.kbus.extensions.runWhen
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.abstraction.client.extension.mainThread
 import foo.starred.kontext.abstraction.gui.MinecraftGui
 import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer

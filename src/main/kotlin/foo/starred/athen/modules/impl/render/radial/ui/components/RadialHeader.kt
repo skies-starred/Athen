@@ -6,7 +6,6 @@ import com.mojang.blaze3d.platform.InputConstants
 import foo.starred.athen.api.rendering.ui.components.impl.EditableTextComponent
 import foo.starred.athen.api.rendering.ui.components.impl.EditableTextComponent.Companion.editableText
 import foo.starred.athen.api.storage.ResourceAPI
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.athen.modules.impl.render.radial.RadialMenu
 import foo.starred.athen.modules.impl.render.radial.ui.editor.RadialEditor
 import foo.starred.cascade.constraints.impl.data.PositionAlignment
@@ -28,6 +27,7 @@ import foo.starred.cascade.primitives.impl.ImagePrimitive.Companion.image
 import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive.Companion.roundedRectangle
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
 import foo.starred.kontext.api.format.extension.component.literal
 
 class RadialHeader(side: IPrimitiveElement<*>) {

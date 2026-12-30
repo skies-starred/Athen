@@ -17,12 +17,6 @@
         "value": "foo.starred.athen.Athen",
         "adapter": "kotlin"
       }
-    ],
-    "modmenu": [
-      {
-        "value": "foo.starred.athen.compat.modmenu.ModMenuCompatibility",
-        "adapter": "kotlin"
-      }
     ]
   },
   "mixins": [

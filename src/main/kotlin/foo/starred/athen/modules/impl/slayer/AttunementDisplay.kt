@@ -8,7 +8,7 @@ import foo.starred.athen.api.location.island.impl.PresetSkyBlockIsland
 import foo.starred.athen.api.scheduling.Ticking
 import foo.starred.athen.api.skyblock.entity.duck.EntityDuck.Companion.attachedNames
 import foo.starred.athen.api.slayers.SlayerAPI
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
+import foo.starred.athen.config.category.ConfigCategory
 import foo.starred.athen.modules.Module
 import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer
 import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer

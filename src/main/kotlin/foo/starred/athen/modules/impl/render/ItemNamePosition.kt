@@ -3,8 +3,8 @@
 package foo.starred.athen.modules.impl.render
 
 import foo.starred.athen.annotations.impl.LoadableAthenModule
-import foo.starred.athen.config.dsl.impl.category.ConfigCategory
-import foo.starred.athen.config.hud.impl.HudRenderer
+import foo.starred.athen.config.category.ConfigCategory
+import foo.starred.athen.config.impl.AthenConfig
 import foo.starred.athen.modules.Module
 import foo.starred.kontext.abstraction.text.measurer.MinecraftFontMeasurer
 import foo.starred.kontext.abstraction.text.renderer.MinecraftFontRenderer
@@ -33,11 +33,11 @@ object ItemNamePosition : Module(
 
     @JvmStatic
     fun x(): Int {
-        return ((hud.coordinate.x + int / 2) * HudRenderer.scale).toInt()
+        return ((hud.coordinate.x + int / 2) * AthenConfig.hud.scale).toInt()
     }
 
     @JvmStatic
     fun y(): Int {
-        return (hud.coordinate.y * HudRenderer.scale).toInt()
+        return (hud.coordinate.y * AthenConfig.hud.scale).toInt()
     }
 }

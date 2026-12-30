@@ -3,11 +3,13 @@
 package foo.starred.athen.modules.impl.render.radial.ui.components
 
 import com.mojang.blaze3d.platform.InputConstants
-import foo.starred.athen.config.theme.impl.catppuccin.MochaColorScheme
-import foo.starred.athen.config.ui.pages.module.elements.input.ConfigInputElement
-import foo.starred.athen.config.ui.pages.module.elements.input.ConfigInputElement.Companion.configInputElement
 import foo.starred.athen.modules.impl.render.radial.actions.IAction
 import foo.starred.athen.modules.impl.render.radial.ui.editor.RadialEditor
+import foo.starred.cascade.animation.extension.impl.animate
+import foo.starred.cascade.animation.interpolator.easing.impl.EaseOutEasingInterpolator
+import foo.starred.cascade.constraints.base.ISizeConstraint
+import foo.starred.cascade.constraints.impl.data.PositionAlignment
+import foo.starred.cascade.constraints.impl.position.AlignPositionConstraint
 import foo.starred.cascade.constraints.impl.position.CenterPositionConstraint
 import foo.starred.cascade.constraints.impl.position.FixedPositionConstraint
 import foo.starred.cascade.constraints.impl.size.FillSizeConstraint
@@ -15,10 +17,12 @@ import foo.starred.cascade.constraints.impl.size.FixedSizeConstraint
 import foo.starred.cascade.constraints.impl.size.MixedSizeConstraint
 import foo.starred.cascade.constraints.impl.size.PercentSizeConstraint
 import foo.starred.cascade.effects.impl.OutlineEffect
-import foo.starred.cascade.events.impl.KeyEvent
+import foo.starred.cascade.events.impl.FocusEvent
 import foo.starred.cascade.events.impl.MouseEvent
 import foo.starred.cascade.graphics.geometry.CascadeGeometricColor
+import foo.starred.cascade.graphics.geometry.CascadeGeometricOffset
 import foo.starred.cascade.graphics.geometry.CascadeGeometricRadius
+import foo.starred.cascade.primitives.base.impl.IPrimitiveElement
 import foo.starred.cascade.primitives.impl.ContainerPrimitive
 import foo.starred.cascade.primitives.impl.ContainerPrimitive.Companion.container
 import foo.starred.cascade.primitives.impl.RectanglePrimitive.Companion.rectangle
@@ -27,22 +31,24 @@ import foo.starred.cascade.primitives.impl.RoundedRectanglePrimitive.Companion.r
 import foo.starred.cascade.primitives.impl.TextPrimitive
 import foo.starred.cascade.primitives.impl.TextPrimitive.Companion.text
 import foo.starred.cascade.wrappers.text.impl.CascadeTextWrapper
-import foo.starred.kontext.abstraction.input.impl.KeyboardInputState
+import foo.starred.konfig.theme.impl.catppuccin.MochaColorScheme
+import foo.starred.konfig.ui.component.AbstractTextFieldComponent.Companion.field
 import foo.starred.kontext.api.format.extension.color.brighten
 import foo.starred.kontext.api.format.extension.component.literal
+import kotlin.time.Duration.Companion.milliseconds
 
 class RadialForm(mid: ContainerPrimitive) {
     private val list = mutableListOf<RoundedRectanglePrimitive>()
     private val outlines = mutableListOf<OutlineEffect>()
     private val texts = mutableListOf<TextPrimitive>()
 
-    var name: ConfigInputElement
+    var name: RadialInput
         private set
-    var item: ConfigInputElement
+    var item: RadialInput
         private set
-    var value: ConfigInputElement
+    var value: RadialInput
         private set
-    var texture: ConfigInputElement
+    var texture: RadialInput
         private set
 
     var box0: ContainerPrimitive
@@ -105,54 +111,34 @@ class RadialForm(mid: ContainerPrimitive) {
             })
         }
 
-        name = configInputElement {
+        name = RadialInput(main) {
             size = MixedSizeConstraint(PercentSizeConstraint(94f, 0f), FixedSizeConstraint(0, 20))
             position = FixedPositionConstraint(12, 48)
             placeholder = "Slot name..."
 
-            on<KeyEvent.Type> {
+            change {
                 RadialEditor.sync()
             }
 
-            on<KeyEvent.Press> {
-                if (key == InputConstants.KEY_RETURN) {
-                    RadialEditor.commit()
-                    RadialEditor.unfocus()
-                    cancel()
-                    return@on
-                }
-
-                if (key == InputConstants.KEY_BACKSPACE) {
-                    RadialEditor.sync()
-                }
+            commit {
+                RadialEditor.commit()
+                RadialEditor.unfocus()
             }
-
-            attach(main)
         }
 
-        item = configInputElement {
+        item = RadialInput(main) {
             size = MixedSizeConstraint(PercentSizeConstraint(94f, 0f), FixedSizeConstraint(0, 20))
             position = FixedPositionConstraint(12, 88)
             placeholder = "minecraft:barrier..."
 
-            on<KeyEvent.Type> {
+            change {
                 RadialEditor.sync()
             }
 
-            on<KeyEvent.Press> {
-                if (key == InputConstants.KEY_RETURN) {
-                    RadialEditor.commit()
-                    RadialEditor.unfocus()
-                    cancel()
-                    return@on
-                }
-
-                if (key == InputConstants.KEY_BACKSPACE) {
-                    RadialEditor.sync()
-                }
+            commit {
+                RadialEditor.commit()
+                RadialEditor.unfocus()
             }
-
-            attach(main)
         }
 
         val box2 = container {
@@ -212,29 +198,19 @@ class RadialForm(mid: ContainerPrimitive) {
             attach(box0)
         }
 
-        value = configInputElement {
+        value = RadialInput(box0) {
             size = MixedSizeConstraint(PercentSizeConstraint(100f, 0f), FixedSizeConstraint(0, 20))
             position = FixedPositionConstraint(0, 14)
             placeholder = "Action value..."
 
-            on<KeyEvent.Type> {
+            change {
                 RadialEditor.commit()
             }
 
-            on<KeyEvent.Press> {
-                if (key == InputConstants.KEY_RETURN) {
-                    RadialEditor.commit()
-                    RadialEditor.unfocus()
-                    cancel()
-                    return@on
-                }
-
-                if (key == InputConstants.KEY_BACKSPACE) {
-                    RadialEditor.commit()
-                }
+            commit {
+                RadialEditor.commit()
+                RadialEditor.unfocus()
             }
-
-            attach(box0)
         }
 
         box1 = container {
@@ -275,35 +251,20 @@ class RadialForm(mid: ContainerPrimitive) {
             })
         }
 
-        texture = configInputElement {
+        texture = RadialInput(box1) {
             size = MixedSizeConstraint(PercentSizeConstraint(100f, 0f), FixedSizeConstraint(0, 20))
             position = FixedPositionConstraint(0, 14)
             placeholder = "Skin texture value..."
 
-            on<KeyEvent.Type> {
+            change {
                 item.value = "player_head"
                 RadialEditor.sync()
             }
 
-            on<KeyEvent.Press> {
-                if (key == InputConstants.KEY_RETURN) {
-                    RadialEditor.commit()
-                    RadialEditor.unfocus()
-                    cancel()
-                    return@on
-                }
-
-                if (key == InputConstants.KEY_V && KeyboardInputState.States.control()) {
-                    item.value = "player_head"
-                    RadialEditor.sync()
-                }
-
-                if (key == InputConstants.KEY_BACKSPACE) {
-                    RadialEditor.sync()
-                }
+            commit {
+                RadialEditor.commit()
+                RadialEditor.unfocus()
             }
-
-            attach(box1)
         }
     }
 
@@ -324,5 +285,103 @@ class RadialForm(mid: ContainerPrimitive) {
         buttons()
         val i0 = RadialEditor.type
         text0.text = (IAction.all().firstOrNull { it.id == i0 }?.name?.takeIf { it != "None" } ?: "Value").literal()
+    }
+
+    class RadialInput(parent: IPrimitiveElement<*>, block: RadialInput.() -> Unit) : RoundedRectanglePrimitive() {
+        private val input = field {
+            position = AlignPositionConstraint(PositionAlignment.START, PositionAlignment.CENTER)
+            offset = CascadeGeometricOffset(6f, 0f)
+            textSize = 9.5f
+            size = object : ISizeConstraint {
+                override fun _width(element: IPrimitiveElement<*>, parent: IPrimitiveElement<*>): Float {
+                    return (parent.width - 12f).coerceAtLeast(0f)
+                }
+
+                override fun _height(element: IPrimitiveElement<*>, parent: IPrimitiveElement<*>): Float {
+                    return 12f
+                }
+            }
+        }
+
+        var value: String
+            get() = input.value
+            set(next) {
+                input.sync(next)
+            }
+
+        var placeholder: String
+            get() = input.placeholder
+            set(next) {
+                input.placeholder = next
+            }
+
+        init {
+            color = CascadeGeometricColor(MochaColorScheme.Surface0.argb)
+            radius = CascadeGeometricRadius(4f)
+
+            effect(OutlineEffect {
+                color = CascadeGeometricColor(MochaColorScheme.Surface1.argb)
+                inset = false
+            })
+
+            on<MouseEvent.Move.Enter> {
+                if (input.editing) return@on
+
+                animate(120.milliseconds, EaseOutEasingInterpolator) {
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface1.argb)
+                }
+            }
+
+            on<MouseEvent.Move.Exit> {
+                if (input.editing) return@on
+
+                animate(120.milliseconds, EaseOutEasingInterpolator) {
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface0.argb)
+                }
+            }
+
+            on<MouseEvent.Press> {
+                if (button != InputConstants.MOUSE_BUTTON_LEFT) return@on
+
+                input.post(MouseEvent.Press(x, y, button, input))
+                cancel()
+            }
+
+            input.on<FocusEvent.Gain> {
+                animate(150.milliseconds, EaseOutEasingInterpolator) {
+                    ::color to CascadeGeometricColor(MochaColorScheme.Surface1.argb)
+
+                    effect<OutlineEffect> {
+                        ::color to CascadeGeometricColor(MochaColorScheme.Lavender.argb)
+                    }
+                }
+            }
+
+            input.on<FocusEvent.Lose> {
+                animate(150.milliseconds, EaseOutEasingInterpolator) {
+                    ::color to CascadeGeometricColor(if (hovered) MochaColorScheme.Surface1.argb else MochaColorScheme.Surface0.argb)
+
+                    effect<OutlineEffect> {
+                        ::color to CascadeGeometricColor(MochaColorScheme.Surface1.argb)
+                    }
+                }
+            }
+
+            adopt(input)
+            attach(parent)
+            apply(block)
+        }
+
+        fun change(listener: () -> Unit) {
+            input.change {
+                if (input.editing) listener()
+            }
+        }
+
+        fun commit(listener: () -> Unit) {
+            input.commit {
+                listener()
+            }
+        }
     }
 }
